@@ -26,9 +26,12 @@ const sprigPosition = side === 'left' ? '-left-4 -top-5' : '-right-4 -top-5';
     class="mt-4 inline-flex items-center gap-2 bg-oxblood px-4 py-2 font-display text-gold transition-colors hover:bg-[#3d1016] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
     data-listen
   >
-    <svg class="h-3 w-3" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+    <svg class="h-3 w-3" viewBox="0 0 10 10" aria-hidden="true" focusable="false" data-icon-play>
       <path d="M1 0 L10 5 L1 10 Z" fill="currentColor"></path>
     </svg>
-    Listen
+    <svg class="hidden h-3 w-3" viewBox="0 0 10 10" aria-hidden="true" focusable="false" data-icon-pause>
+      <path d="M1 0 H4 V10 H1 Z M6 0 H9 V10 H6 Z" fill="currentColor"></path>
+    </svg>
+    <span data-listen-label>Listen</span>
   </button>
 </article>

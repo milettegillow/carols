@@ -80,6 +80,8 @@ import GoldDots from '../components/decor/GoldDots.astro';
 </style>
 
 <script>
+  import { cue, initPlayer, stopAll, toggle, type Slot } from '../scripts/player';
+
   type Carol = {
     id: string;
     title: string;
@@ -146,6 +148,7 @@ import GoldDots from '../components/decor/GoldDots.astro';
   const pairKey = (a: string, b: string) => [a, b].sort().join('|');
 
   function showClosed(): void {
+    stopAll();
     votingEl.classList.add('hidden');
     closedEl.classList.remove('hidden');
   }
@@ -155,7 +158,17 @@ import GoldDots from '../components/decor/GoldDots.astro';
     const title = card.querySelector<HTMLElement>('[data-title]')!;
     title.textContent = carol.setting ? `${carol.title} (${carol.setting})` : carol.title;
     card.querySelector<HTMLElement>('[data-score]')!.dataset.score = carol.score;
-    card.querySelector<HTMLElement>('[data-listen]')!.dataset.youtubeId = carol.youtubeId;
+    const listen = card.querySelector<HTMLElement>('[data-listen]')!;
+    listen.classList.toggle('hidden', !carol.youtubeId);
+    cue(card.dataset.side as Slot, carol.youtubeId);
+  }
+
+  function renderListen(slot: Slot, playing: boolean): void {
+    const card = cards.find((c) => c.dataset.side === slot);
+    if (!card) return;
+    card.querySelector('[data-icon-play]')!.classList.toggle('hidden', playing);
+    card.querySelector('[data-icon-pause]')!.classList.toggle('hidden', !playing);
+    card.querySelector('[data-listen-label]')!.textContent = playing ? 'Pause' : 'Listen';
   }
 
   /** Snap cards back to their resting state, hidden, with no animation. */
@@ -210,6 +223,7 @@ import GoldDots from '../components/decor/GoldDots.astro';
     const loser = other.dataset.carolId!;
     const last = pairKey(winner, loser);
 
+    stopAll();
     chosen.classList.add('is-chosen');
     other.classList.add(other.dataset.side === 'left' ? 'fly-left' : 'fly-right');
     await wait(FLY_MS);
@@ -244,6 +258,7 @@ import GoldDots from '../components/decor/GoldDots.astro';
       passButton.classList.add('shake');
       return;
     }
+    stopAll();
     passes -= 1;
     writeNumber(PASSES_KEY, passes);
     renderPasses();
@@ -269,6 +284,12 @@ import GoldDots from '../components/decor/GoldDots.astro';
   }
 
   for (const card of cards) {
+    card.querySelector('[data-listen]')!.addEventListener('click', (event) => {
+      // Listen never counts as a vote.
+      event.stopPropagation();
+      if (busy) return;
+      toggle(card.dataset.side as Slot);
+    });
     card.addEventListener('click', (event) => {
       if ((event.target as Element).closest('[data-listen]')) return;
       void run(() => vote(card));
@@ -278,6 +299,7 @@ import GoldDots from '../components/decor/GoldDots.astro';
   passButton.addEventListener('click', () => void run(pass));
   passButton.addEventListener('animationend', () => passButton.classList.remove('shake'));
 
+  initPlayer(renderListen);
   renderPasses();
   writeNumber(PASSES_KEY, passes);
 
