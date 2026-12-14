@@ -1,312 +1,41 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import CarolCard from '../components/CarolCard.astro';
-import HollyGarland from '../components/decor/HollyGarland.astro';
-import HollySprig from '../components/decor/HollySprig.astro';
-import Robin from '../components/decor/Robin.astro';
-import GoldStar from '../components/decor/GoldStar.astro';
-import GoldDots from '../components/decor/GoldDots.astro';
+import PageShell from '../components/PageShell.astro';
+import VotingView from '../components/VotingView.astro';
+import WinnerView from '../components/WinnerView.astro';
+import { getRankings } from '../lib/rankings';
+import { isClosed } from '../lib/voting';
+
+export const prerender = false;
+
+const closed = isClosed();
+const rankings = closed ? await getRankings() : [];
 ---
 
 <Layout>
-  <div class="relative min-h-screen overflow-hidden">
-    <GoldDots class="absolute inset-0" />
-    <HollyGarland class="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24" />
-    <HollySprig class="pointer-events-none absolute -top-1 -left-2 w-20 md:w-28" />
-    <HollySprig class="pointer-events-none absolute -top-1 -right-2 w-20 md:w-28" flip />
-    <Robin class="pointer-events-none absolute bottom-3 left-2 w-16 md:bottom-6 md:left-6 md:w-24" />
-    <GoldStar class="pointer-events-none absolute right-3 bottom-4 w-12 md:right-8 md:bottom-8 md:w-16" />
-
-    <main class="relative mx-auto flex max-w-[640px] flex-col items-center px-4 pt-28 pb-32 md:pt-36">
-      <h1 class="text-center font-display text-4xl font-normal text-cream md:text-5xl">Which carol?</h1>
-      <p class="mt-2 text-center font-display text-xl text-gold italic md:text-2xl">this, or that</p>
-
-      <div id="voting" class="mt-12 flex w-full flex-col items-center md:mt-14">
-        <div id="cards" class="grid w-full grid-cols-2 gap-[22px] md:gap-12">
-          <CarolCard side="left" />
-          <CarolCard side="right" />
-        </div>
-
-        <button
-          id="pass"
-          type="button"
-          class="mt-12 border border-gold bg-transparent px-8 py-2 font-display text-lg text-gold transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+  <PageShell>
+    {
+      !closed && (
+        <a
+          slot="overlay"
+          id="rankings-link"
+          href="/leaderboard"
+          class="absolute top-20 right-4 z-10 hidden font-display text-lg text-gold hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:top-28 md:right-8"
         >
-          Pass
-        </button>
-      </div>
-
-      <p id="closed" class="mt-12 hidden text-center font-display text-3xl text-cream md:text-4xl">
-        Voting has closed
-      </p>
-    </main>
-  </div>
+          Rankings
+        </a>
+      )
+    }
+    {
+      closed ? (
+        <WinnerView rankings={rankings} />
+      ) : (
+        <>
+          <h1 class="text-center font-display text-4xl font-normal text-cream md:text-5xl">Which carol?</h1>
+          <p class="mt-2 text-center font-display text-xl text-gold italic md:text-2xl">this, or that</p>
+          <VotingView />
+        </>
+      )
+    }
+  </PageShell>
 </Layout>
-
-<style is:global>
-  .carol-card {
-    transition:
-      transform 450ms ease-in,
-      opacity 450ms ease-in,
-      box-shadow 250ms ease-out;
-  }
-  .carol-card.is-chosen {
-    box-shadow:
-      0 0 0 2px var(--color-gold),
-      0 0 28px 6px rgb(201 165 74 / 0.7);
-  }
-  .carol-card.fly-left {
-    transform: translateX(-120vw) rotate(-14deg);
-    opacity: 0 !important;
-  }
-  .carol-card.fly-right {
-    transform: translateX(120vw) rotate(14deg);
-    opacity: 0 !important;
-  }
-  .carol-card.no-transition {
-    transition: none;
-  }
-
-  @keyframes pass-shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    40% { transform: translateX(6px); }
-    60% { transform: translateX(-4px); }
-    80% { transform: translateX(4px); }
-  }
-  .shake {
-    animation: pass-shake 360ms ease-in-out;
-  }
-</style>
-
-<script>
-  import { cue, initPlayer, stopAll, toggle, type Slot } from '../scripts/player';
-
-  type Carol = {
-    id: string;
-    title: string;
-    setting?: string;
-    choir: string;
-    youtubeId: string;
-    score: string;
-  };
-  type PairResponse = { left: Carol; right: Carol; closed: boolean };
-
-  const FLY_MS = 450;
-  const FADE_MS = 250;
-  const STARTING_PASSES = 2;
-  const VOTES_PER_PASS = 5;
-  const VOTES_KEY = 'carols:votes';
-  const PASSES_KEY = 'carols:passes';
-
-  const cardsEl = document.getElementById('cards')!;
-  const votingEl = document.getElementById('voting')!;
-  const closedEl = document.getElementById('closed')!;
-  const passButton = document.getElementById('pass') as HTMLButtonElement;
-  const cards = Array.from(cardsEl.querySelectorAll<HTMLElement>('.carol-card'));
-
-  let current: PairResponse | null = null;
-  let busy = true;
-
-  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-  function readNumber(key: string, fallback: number): number {
-    try {
-      const raw = localStorage.getItem(key);
-      const value = raw === null ? NaN : Number(raw);
-      return Number.isFinite(value) ? value : fallback;
-    } catch {
-      return fallback;
-    }
-  }
-
-  function writeNumber(key: string, value: number): void {
-    try {
-      localStorage.setItem(key, String(value));
-    } catch {
-      // storage unavailable
-    }
-  }
-
-  let passes = readNumber(PASSES_KEY, STARTING_PASSES);
-  let votes = readNumber(VOTES_KEY, 0);
-
-  function renderPasses(): void {
-    passButton.textContent = `Pass · ${passes} left`;
-  }
-
-  function recordVote(): void {
-    votes += 1;
-    writeNumber(VOTES_KEY, votes);
-    if (votes % VOTES_PER_PASS === 0) {
-      passes += 1;
-      writeNumber(PASSES_KEY, passes);
-      renderPasses();
-    }
-  }
-
-  const pairKey = (a: string, b: string) => [a, b].sort().join('|');
-
-  function showClosed(): void {
-    stopAll();
-    votingEl.classList.add('hidden');
-    closedEl.classList.remove('hidden');
-  }
-
-  function fillCard(card: HTMLElement, carol: Carol): void {
-    card.dataset.carolId = carol.id;
-    const title = card.querySelector<HTMLElement>('[data-title]')!;
-    title.textContent = carol.setting ? `${carol.title} (${carol.setting})` : carol.title;
-    card.querySelector<HTMLElement>('[data-score]')!.dataset.score = carol.score;
-    const listen = card.querySelector<HTMLElement>('[data-listen]')!;
-    listen.classList.toggle('hidden', !carol.youtubeId);
-    cue(card.dataset.side as Slot, carol.youtubeId);
-  }
-
-  function renderListen(slot: Slot, playing: boolean): void {
-    const card = cards.find((c) => c.dataset.side === slot);
-    if (!card) return;
-    card.querySelector('[data-icon-play]')!.classList.toggle('hidden', playing);
-    card.querySelector('[data-icon-pause]')!.classList.toggle('hidden', !playing);
-    card.querySelector('[data-listen-label]')!.textContent = playing ? 'Pause' : 'Listen';
-  }
-
-  /** Snap cards back to their resting state, hidden, with no animation. */
-  function resetCards(): void {
-    for (const card of cards) {
-      card.classList.add('no-transition');
-      card.classList.remove('is-chosen', 'fly-left', 'fly-right');
-      card.style.opacity = '0';
-    }
-    void cardsEl.offsetWidth;
-    for (const card of cards) card.classList.remove('no-transition');
-  }
-
-  async function fadeOut(targets: HTMLElement[]): Promise<void> {
-    for (const card of targets) card.style.opacity = '0';
-    await wait(FADE_MS);
-  }
-
-  async function fadeIn(): Promise<void> {
-    for (const card of cards) card.style.opacity = '1';
-    await wait(FADE_MS);
-  }
-
-  async function fetchPair(last?: string): Promise<PairResponse> {
-    const url = last ? `/api/pair?last=${encodeURIComponent(last)}` : '/api/pair';
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`pair ${res.status}`);
-    return res.json();
-  }
-
-  async function showPair(pair: PairResponse): Promise<void> {
-    current = pair;
-    if (pair.closed) {
-      showClosed();
-      return;
-    }
-    resetCards();
-    fillCard(cards[0]!, pair.left);
-    fillCard(cards[1]!, pair.right);
-    await fadeIn();
-  }
-
-  /** Restore the current pair after a failed request so the visitor can try again. */
-  async function recover(): Promise<void> {
-    if (current && !current.closed) await showPair(current);
-  }
-
-  async function vote(chosen: HTMLElement): Promise<void> {
-    if (!current) return;
-    const other = cards.find((card) => card !== chosen)!;
-    const winner = chosen.dataset.carolId!;
-    const loser = other.dataset.carolId!;
-    const last = pairKey(winner, loser);
-
-    stopAll();
-    chosen.classList.add('is-chosen');
-    other.classList.add(other.dataset.side === 'left' ? 'fly-left' : 'fly-right');
-    await wait(FLY_MS);
-
-    try {
-      const res = await fetch('/api/vote', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ winner, loser }),
-      });
-      if (res.status === 403) {
-        showClosed();
-        return;
-      }
-      if (!res.ok) throw new Error(`vote ${res.status}`);
-      recordVote();
-
-      const next = await fetchPair(last);
-      await fadeOut([chosen]);
-      await showPair(next);
-    } catch (error) {
-      console.error(error);
-      await recover();
-    }
-  }
-
-  async function pass(): Promise<void> {
-    if (!current) return;
-    if (passes <= 0) {
-      passButton.classList.remove('shake');
-      void passButton.offsetWidth;
-      passButton.classList.add('shake');
-      return;
-    }
-    stopAll();
-    passes -= 1;
-    writeNumber(PASSES_KEY, passes);
-    renderPasses();
-
-    const last = pairKey(current.left.id, current.right.id);
-    try {
-      const [next] = await Promise.all([fetchPair(last), fadeOut(cards)]);
-      await showPair(next);
-    } catch (error) {
-      console.error(error);
-      await recover();
-    }
-  }
-
-  async function run(task: () => Promise<void>): Promise<void> {
-    if (busy) return;
-    busy = true;
-    try {
-      await task();
-    } finally {
-      busy = false;
-    }
-  }
-
-  for (const card of cards) {
-    card.querySelector('[data-listen]')!.addEventListener('click', (event) => {
-      // Listen never counts as a vote.
-      event.stopPropagation();
-      if (busy) return;
-      toggle(card.dataset.side as Slot);
-    });
-    card.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('[data-listen]')) return;
-      void run(() => vote(card));
-    });
-  }
-
-  passButton.addEventListener('click', () => void run(pass));
-  passButton.addEventListener('animationend', () => passButton.classList.remove('shake'));
-
-  initPlayer(renderListen);
-  renderPasses();
-  writeNumber(PASSES_KEY, passes);
-
-  fetchPair()
-    .then(showPair)
-    .catch((error) => console.error(error))
-    .finally(() => {
-      busy = false;
-    });
-</script>

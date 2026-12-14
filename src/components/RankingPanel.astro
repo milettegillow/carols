@@ -1,0 +1,30 @@
+---
+import type { Ranked } from '../lib/rankings';
+import { displayTitle } from '../lib/format';
+import HollySprig from './decor/HollySprig.astro';
+
+interface Props {
+  rankings: Ranked[];
+  class?: string;
+}
+
+const { rankings, class: className = '' } = Astro.props;
+---
+
+<ol
+  class={`w-full border border-gold bg-cream px-3 py-2 text-oxblood outline-1 outline-offset-3 outline-gold outline-solid sm:px-6 sm:py-4 ${className}`}
+>
+  {
+    rankings.map((carol) => (
+      <li class="flex items-center gap-3 border-b border-gold/40 py-2.5 last:border-b-0 sm:gap-4">
+        <span class="relative flex h-12 w-12 shrink-0 items-center justify-center bg-oxblood font-display text-2xl text-gold sm:h-14 sm:w-14 sm:text-3xl">
+          {carol.rank}
+          {carol.rank <= 3 && (
+            <HollySprig class="pointer-events-none absolute -top-3 -right-4 w-8 sm:w-9" flip />
+          )}
+        </span>
+        <span class="pl-2 font-display text-lg leading-snug font-medium sm:text-xl">{displayTitle(carol)}</span>
+      </li>
+    ))
+  }
+</ol>

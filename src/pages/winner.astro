@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageShell from '../components/PageShell.astro';
+import WinnerView from '../components/WinnerView.astro';
+import { getRankings } from '../lib/rankings';
+
+export const prerender = false;
+
+const rankings = await getRankings();
+---
+
+<Layout title="And the winner is">
+  <PageShell>
+    <WinnerView rankings={rankings} />
+  </PageShell>
+</Layout>

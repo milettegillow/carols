@@ -1,30 +1,45 @@
 ---
 import HollySprig from './decor/HollySprig.astro';
+import type { Carol } from '../data/carols';
+import { displayTitle } from '../lib/format';
 
 interface Props {
   side: 'left' | 'right';
+  /** Render this carol server-side, visible and not tappable. Omit for a voting slot filled by script. */
+  carol?: Carol;
 }
 
-const { side } = Astro.props;
+const { side, carol } = Astro.props;
+const voteable = !carol;
 const sprigPosition = side === 'left' ? '-left-4 -top-5' : '-right-4 -top-5';
 ---
 
 <article
-  class="carol-card relative flex cursor-pointer flex-col items-center border border-gold bg-cream px-2.5 pt-7 pb-4 text-center text-oxblood opacity-0 outline-1 outline-offset-3 outline-gold outline-solid select-none sm:px-5 sm:pt-9 sm:pb-6"
+  class:list={[
+    'relative flex flex-col items-center border border-gold bg-cream px-2.5 pt-7 pb-4 text-center text-oxblood outline-1 outline-offset-3 outline-gold outline-solid select-none sm:px-5 sm:pt-9 sm:pb-6',
+    voteable && 'carol-card cursor-pointer opacity-0',
+  ]}
   data-side={side}
+  data-carol-id={carol?.id}
 >
   <HollySprig
     class={`pointer-events-none absolute w-12 sm:w-16 ${sprigPosition}`}
     flip={side === 'right'}
   />
-  <h2 class="font-display text-[1.05rem] leading-snug font-medium sm:text-xl" data-title></h2>
+  <h2 class="font-display text-[1.05rem] leading-snug font-medium sm:text-xl" data-title>
+    {carol && displayTitle(carol)}
+  </h2>
   <div class="mt-auto pt-4">
-    <div class="h-10 w-[140px] max-w-full border border-gold/40" data-score></div>
+    <div class="h-10 w-[140px] max-w-full border border-gold/40" data-score={carol?.score ?? ''}></div>
   </div>
   <button
     type="button"
-    class="mt-4 inline-flex items-center gap-2 bg-oxblood px-4 py-2 font-display text-gold transition-colors hover:bg-[#3d1016] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+    class:list={[
+      'mt-4 inline-flex items-center gap-2 bg-oxblood px-4 py-2 font-display text-gold transition-colors hover:bg-[#3d1016] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold',
+      carol && !carol.youtubeId && 'hidden',
+    ]}
     data-listen
+    data-youtube-id={carol?.youtubeId}
   >
     <svg class="h-3 w-3" viewBox="0 0 10 10" aria-hidden="true" focusable="false" data-icon-play>
       <path d="M1 0 L10 5 L1 10 Z" fill="currentColor"></path>

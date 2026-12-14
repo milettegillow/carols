@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageShell from '../components/PageShell.astro';
+import RankingPanel from '../components/RankingPanel.astro';
+import { getRankings } from '../lib/rankings';
+import { isClosed } from '../lib/voting';
+
+export const prerender = false;
+
+if (isClosed()) return Astro.redirect('/winner');
+
+const rankings = await getRankings();
+---
+
+<Layout title="The rankings so far">
+  <script is:inline slot="head">
+    // Only visitors who have voted 10 times may see the rankings.
+    (function () {
+      var votes = 0;
+      try {
+        votes = Number(localStorage.getItem('carols:votes')) || 0;
+      } catch (e) {}
+      if (votes < 10) {
+        document.documentElement.style.visibility = 'hidden';
+        location.replace('/');
+      }
+    })();
+  </script>
+
+  <PageShell>
+    <h1 class="text-center font-display text-4xl font-normal text-cream md:text-5xl">The rankings so far</h1>
+    <RankingPanel rankings={rankings} class="mt-12" />
+    <a
+      href="/"
+      class="mt-12 border border-gold bg-transparent px-8 py-2 font-display text-lg text-gold transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+    >
+      Back to voting
+    </a>
+  </PageShell>
+</Layout>

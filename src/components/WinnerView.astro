@@ -1,0 +1,53 @@
+---
+import type { Ranked } from '../lib/rankings';
+import { displayTitle } from '../lib/format';
+import CarolCard from './CarolCard.astro';
+import RankingPanel from './RankingPanel.astro';
+import Crown from './decor/Crown.astro';
+import HollySprig from './decor/HollySprig.astro';
+
+interface Props {
+  rankings: Ranked[];
+}
+
+const { rankings } = Astro.props;
+const winner = rankings[0]!;
+---
+
+<section class="flex w-full flex-col items-center" data-winner>
+  <p class="text-center font-display text-2xl text-gold italic md:text-3xl">And the winner is</p>
+
+  <Crown class="mt-8 w-20 md:w-24" />
+  <div class="mt-3 flex w-full items-center justify-center gap-2 sm:gap-4">
+    <HollySprig class="w-10 shrink-0 sm:w-14 md:w-16" />
+    <h1 class="text-center font-display text-4xl leading-tight font-normal text-cream sm:text-5xl md:text-6xl">
+      {displayTitle(winner)}
+    </h1>
+    <HollySprig class="w-10 shrink-0 sm:w-14 md:w-16" flip />
+  </div>
+
+  <div class="mt-12 w-full max-w-[280px]" data-winner-card>
+    <CarolCard side="left" carol={winner} />
+  </div>
+
+  <RankingPanel rankings={rankings} class="mt-16" />
+</section>
+
+<script>
+  import { cue, initPlayer, toggle } from '../scripts/player';
+
+  const card = document.querySelector<HTMLElement>('[data-winner-card]');
+  const listen = card?.querySelector<HTMLElement>('[data-listen]');
+  const videoId = listen?.dataset.youtubeId;
+
+  if (card && listen && videoId) {
+    initPlayer((slot, playing) => {
+      if (slot !== 'left') return;
+      card.querySelector('[data-icon-play]')!.classList.toggle('hidden', playing);
+      card.querySelector('[data-icon-pause]')!.classList.toggle('hidden', !playing);
+      card.querySelector('[data-listen-label]')!.textContent = playing ? 'Pause' : 'Listen';
+    });
+    cue('left', videoId);
+    listen.addEventListener('click', () => toggle('left'));
+  }
+</script>
