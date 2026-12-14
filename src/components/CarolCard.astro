@@ -11,7 +11,7 @@ interface Props {
 
 const { side, carol } = Astro.props;
 const voteable = !carol;
-const sprigPosition = side === 'left' ? '-left-4 -top-5' : '-right-4 -top-5';
+const sprigPosition = side === 'left' ? '-left-5 -top-6' : '-right-5 -top-6';
 ---
 
 <article
@@ -23,14 +23,30 @@ const sprigPosition = side === 'left' ? '-left-4 -top-5' : '-right-4 -top-5';
   data-carol-id={carol?.id}
 >
   <HollySprig
-    class={`pointer-events-none absolute w-12 sm:w-16 ${sprigPosition}`}
+    class={`pointer-events-none absolute w-16 drop-shadow-[1px_2px_2px_rgb(0_0_0_/_0.3)] sm:w-20 ${sprigPosition}`}
     flip={side === 'right'}
   />
   <h2 class="font-display text-[1.05rem] leading-snug font-medium sm:text-xl" data-title>
     {carol && displayTitle(carol)}
   </h2>
-  <div class="mt-auto pt-4">
-    <div class="h-10 w-[140px] max-w-full border border-gold/40" data-score={carol?.score ?? ''}></div>
+  <div class="mt-auto w-full pt-4" data-score>
+    <img
+      class="block h-auto w-full mix-blend-multiply"
+      src={carol?.score}
+      alt=""
+      hidden
+      decoding="async"
+      onload="this.hidden=false;this.nextElementSibling.hidden=true"
+      onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+      data-score-img
+    />
+    <div data-staff>
+      <svg class="block h-10 w-full" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {[8, 14, 20, 26, 32].map((y) => (
+        <line x1="0" x2="140" y1={y} y2={y} stroke="var(--color-gold)" stroke-opacity="0.45" stroke-width="1" vector-effect="non-scaling-stroke" />
+      ))}
+      </svg>
+    </div>
   </div>
   <button
     type="button"

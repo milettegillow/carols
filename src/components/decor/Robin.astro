@@ -1,4 +1,5 @@
 ---
+/** Robin scrap: Archibald Thorburn's robin from Lord Lilford's Coloured Figures of the Birds of the British Islands (1885 to 1897). See CREDITS.md. */
 interface Props {
   class?: string;
 }
@@ -6,16 +7,4 @@ interface Props {
 const { class: className = '' } = Astro.props;
 ---
 
-<svg class={className} viewBox="0 0 100 90" aria-hidden="true" focusable="false">
-  <path d="M10 82 Q50 74 92 84" stroke="#4a2c1a" stroke-width="5" fill="none" stroke-linecap="square" />
-  <path d="M14 46 L2 36 L6 52 Z" fill="#5a3a24" />
-  <ellipse cx="44" cy="52" rx="30" ry="22" fill="#6b4529" />
-  <path d="M26 52 Q34 40 52 42 Q40 56 26 52 Z" fill="#553420" />
-  <circle cx="68" cy="34" r="16" fill="#6b4529" />
-  <path d="M58 40 Q72 30 80 44 Q78 62 62 70 Q52 66 54 54 Q54 46 58 40 Z" fill="var(--color-berry)" />
-  <path d="M48 68 Q58 74 66 68 Q60 76 50 74 Z" fill="var(--color-cream)" />
-  <circle cx="72" cy="30" r="3" fill="#120406" />
-  <circle cx="73" cy="29" r="0.9" fill="var(--color-cream)" />
-  <path d="M83 33 L94 35 L83 38 Z" fill="var(--color-gold)" />
-  <path d="M44 72 L42 82 M52 72 L54 82" stroke="#3a2414" stroke-width="2.5" />
-</svg>
+<img class={className} src="/scraps/robin.webp" alt="" width="300" height="206" decoding="async" aria-hidden="true" />

@@ -1,18 +1,25 @@
 ---
 import HollyGarland from './decor/HollyGarland.astro';
+import HollyCorner from './decor/HollyCorner.astro';
 import HollySprig from './decor/HollySprig.astro';
 import Robin from './decor/Robin.astro';
 import GoldStar from './decor/GoldStar.astro';
 import GoldDots from './decor/GoldDots.astro';
+
+const shadow = 'drop-shadow-[2px_3px_3px_rgb(0_0_0_/_0.45)]';
 ---
 
 <div class="relative min-h-screen overflow-hidden">
   <GoldDots class="absolute inset-0" />
   <HollyGarland class="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24" />
-  <HollySprig class="pointer-events-none absolute -top-1 -left-2 w-20 md:w-28" />
-  <HollySprig class="pointer-events-none absolute -top-1 -right-2 w-20 md:w-28" flip />
-  <Robin class="pointer-events-none absolute bottom-3 left-2 w-16 md:bottom-6 md:left-6 md:w-24" />
+  <HollyCorner class={`pointer-events-none absolute top-0 -left-2 w-16 md:w-32 ${shadow}`} />
+  <HollyCorner class={`pointer-events-none absolute top-0 -right-2 w-16 md:w-32 ${shadow}`} flip />
+  <Robin class={`pointer-events-none absolute bottom-4 left-3 w-24 md:bottom-8 md:left-8 md:w-40 ${shadow}`} />
   <GoldStar class="pointer-events-none absolute right-3 bottom-4 w-12 md:right-8 md:bottom-8 md:w-16" />
+
+  <!-- Scattered scraps, only where the side margins are wide enough to keep clear of the cards. -->
+  <HollySprig class={`pointer-events-none absolute top-[38%] left-[3%] hidden w-28 rotate-[-14deg] lg:block ${shadow}`} />
+  <HollySprig class={`pointer-events-none absolute top-[62%] right-[4%] hidden w-24 rotate-[18deg] lg:block ${shadow}`} flip />
   <slot name="overlay" />
 
   <main class="relative mx-auto flex max-w-[640px] flex-col items-center px-4 pt-28 pb-32 md:pt-36">

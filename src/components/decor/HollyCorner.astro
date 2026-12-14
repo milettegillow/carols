@@ -1,0 +1,19 @@
+---
+/** Hanging holly and mistletoe for the top corners, cut from Rosa M. Towne's "Holly and Mistletoe". See CREDITS.md. */
+interface Props {
+  class?: string;
+  flip?: boolean;
+}
+
+const { class: className = '', flip = false } = Astro.props;
+---
+
+<img
+  class:list={[className, flip && '-scale-x-100']}
+  src="/scraps/holly-corner.webp"
+  alt=""
+  width="280"
+  height="324"
+  decoding="async"
+  aria-hidden="true"
+/>

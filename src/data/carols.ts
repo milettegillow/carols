@@ -14,7 +14,7 @@ type CarolInput = Omit<Carol, 'youtubeId' | 'score'> & { youtubeId?: string };
 const carol = ({ youtubeId = '', ...rest }: CarolInput): Carol => ({
   ...rest,
   youtubeId,
-  score: `/scores/${rest.id}.png`,
+  score: `/scores/${rest.id}.webp`,
 });
 
 export const carols: Carol[] = [

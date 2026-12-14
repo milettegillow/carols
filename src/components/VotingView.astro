@@ -68,6 +68,7 @@ import CarolCard from './CarolCard.astro';
 
   const FLY_MS = 450;
   const FADE_MS = 250;
+  const SCORE_WAIT_MS = 1200;
   const STARTING_PASSES = 2;
   const VOTES_PER_PASS = 5;
   const RANKINGS_AFTER_VOTES = 10;
@@ -134,14 +135,31 @@ import CarolCard from './CarolCard.astro';
     rankingsLink?.classList.toggle('hidden', votes < RANKINGS_AFTER_VOTES);
   }
 
-  function fillCard(card: HTMLElement, carol: Carol): void {
+  /** Show the staff placeholder, then swap in the score image once it loads. Missing files keep the staff. */
+  function setScore(card: HTMLElement, src: string): Promise<void> {
+    const img = card.querySelector<HTMLImageElement>('[data-score-img]')!;
+    const staff = img.nextElementSibling as HTMLElement;
+    img.hidden = true;
+    staff.hidden = false;
+    img.src = src;
+    return img.decode().then(
+      () => {
+        img.hidden = false;
+        staff.hidden = true;
+      },
+      () => undefined,
+    );
+  }
+
+  function fillCard(card: HTMLElement, carol: Carol): Promise<void> {
     card.dataset.carolId = carol.id;
     const title = card.querySelector<HTMLElement>('[data-title]')!;
     title.textContent = carol.setting ? `${carol.title} (${carol.setting})` : carol.title;
-    card.querySelector<HTMLElement>('[data-score]')!.dataset.score = carol.score;
+    const scoreReady = setScore(card, carol.score);
     const listen = card.querySelector<HTMLElement>('[data-listen]')!;
     listen.classList.toggle('hidden', !carol.youtubeId);
     cue(card.dataset.side as Slot, carol.youtubeId);
+    return scoreReady;
   }
 
   function renderListen(slot: Slot, playing: boolean): void {
@@ -187,8 +205,11 @@ import CarolCard from './CarolCard.astro';
       return;
     }
     resetCards();
-    fillCard(cards[0]!, pair.left);
-    fillCard(cards[1]!, pair.right);
+    // Give the score images a moment to arrive so the cards fade in complete.
+    await Promise.race([
+      Promise.all([fillCard(cards[0]!, pair.left), fillCard(cards[1]!, pair.right)]),
+      wait(SCORE_WAIT_MS),
+    ]);
     await fadeIn();
   }
 
