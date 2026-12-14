@@ -47,7 +47,7 @@ const winner = rankings[0]!;
       card.querySelector('[data-icon-pause]')!.classList.toggle('hidden', !playing);
       card.querySelector('[data-listen-label]')!.textContent = playing ? 'Pause' : 'Listen';
     });
-    cue('left', videoId);
+    cue('left', videoId, Number(listen.dataset.start) || 0);
     listen.addEventListener('click', () => toggle('left'));
   }
 </script>

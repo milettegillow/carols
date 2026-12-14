@@ -52,10 +52,11 @@ const sprigPosition = side === 'left' ? '-left-5 -top-6' : '-right-5 -top-6';
     type="button"
     class:list={[
       'mt-4 inline-flex items-center gap-2 bg-oxblood px-4 py-2 font-display text-gold transition-colors hover:bg-[#3d1016] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold',
-      carol && !carol.youtubeId && 'hidden',
     ]}
+    hidden={carol ? !carol.youtubeId : undefined}
     data-listen
     data-youtube-id={carol?.youtubeId}
+    data-start={carol?.start}
   >
     <svg class="h-3 w-3" viewBox="0 0 10 10" aria-hidden="true" focusable="false" data-icon-play>
       <path d="M1 0 L10 5 L1 10 Z" fill="currentColor"></path>

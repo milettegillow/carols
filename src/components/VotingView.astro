@@ -62,6 +62,7 @@ import CarolCard from './CarolCard.astro';
     setting?: string;
     choir: string;
     youtubeId: string;
+    start?: number;
     score: string;
   };
   type PairResponse = { left: Carol; right: Carol; closed: boolean };
@@ -157,8 +158,9 @@ import CarolCard from './CarolCard.astro';
     title.textContent = carol.setting ? `${carol.title} (${carol.setting})` : carol.title;
     const scoreReady = setScore(card, carol.score);
     const listen = card.querySelector<HTMLElement>('[data-listen]')!;
-    listen.classList.toggle('hidden', !carol.youtubeId);
-    cue(card.dataset.side as Slot, carol.youtubeId);
+    // The hidden attribute, not the hidden class: the button's inline-flex class would win over the class.
+    listen.hidden = !carol.youtubeId;
+    cue(card.dataset.side as Slot, carol.youtubeId, carol.start);
     return scoreReady;
   }
 

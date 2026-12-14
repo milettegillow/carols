@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "favicon": "tsx scripts/favicon.ts",
-    "og": "tsx scripts/og.ts"
+    "og": "tsx scripts/og.ts",
+    "recordings": "tsx scripts/recordings.ts"
   },
   "dependencies": {
     "@astrojs/vercel": "^12.0.1",

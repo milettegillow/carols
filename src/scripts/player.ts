@@ -20,14 +20,16 @@ type SlotState = {
   player: any | null;
   ready: boolean;
   videoId: string;
+  /** Seconds into the video where playback starts. */
+  start: number;
   playing: boolean;
   /** Set when Listen is pressed before the player is ready. */
   playWhenReady: boolean;
 };
 
 const slots: Record<Slot, SlotState> = {
-  left: { player: null, ready: false, videoId: '', playing: false, playWhenReady: false },
-  right: { player: null, ready: false, videoId: '', playing: false, playWhenReady: false },
+  left: { player: null, ready: false, videoId: '', start: 0, playing: false, playWhenReady: false },
+  right: { player: null, ready: false, videoId: '', start: 0, playing: false, playWhenReady: false },
 };
 
 let onChange: (slot: Slot, playing: boolean) => void = () => {};
@@ -77,9 +79,9 @@ function createPlayer(slot: Slot): void {
         if (!state.videoId) return;
         if (state.playWhenReady) {
           state.playWhenReady = false;
-          state.player.loadVideoById({ videoId: state.videoId, startSeconds: 0 });
+          state.player.loadVideoById({ videoId: state.videoId, startSeconds: state.start });
         } else {
-          state.player.cueVideoById({ videoId: state.videoId, startSeconds: 0 });
+          state.player.cueVideoById({ videoId: state.videoId, startSeconds: state.start });
         }
       },
       onStateChange: (event: any) => {
@@ -89,8 +91,13 @@ function createPlayer(slot: Slot): void {
         else if (event.data === S.ENDED) {
           setPlaying(slot, false);
           // Re-cue so the next Listen starts from the top straight away.
-          state.player.cueVideoById({ videoId: state.videoId, startSeconds: 0 });
+          state.player.cueVideoById({ videoId: state.videoId, startSeconds: state.start });
         }
+      },
+      // The video can't be played here (removed, private, or embedding disabled): don't leave the button on Pause.
+      onError: () => {
+        state.playWhenReady = false;
+        setPlaying(slot, false);
       },
     },
   });
@@ -106,13 +113,14 @@ export function initPlayer(listener: (slot: Slot, playing: boolean) => void): vo
 }
 
 /** Load a slot's recording ready to play, without playing it. Empty id clears the slot. */
-export function cue(slot: Slot, videoId: string): void {
+export function cue(slot: Slot, videoId: string, start = 0): void {
   const state = slots[slot];
   state.videoId = videoId;
+  state.start = start;
   state.playWhenReady = false;
   setPlaying(slot, false);
   if (!state.ready) return;
-  if (videoId) state.player.cueVideoById({ videoId, startSeconds: 0 });
+  if (videoId) state.player.cueVideoById({ videoId, startSeconds: start });
   else state.player.stopVideo();
 }
 

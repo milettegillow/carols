@@ -1,11 +1,12 @@
-export type Choir = 'The Sixteen' | 'Tenebrae';
-
 export interface Carol {
   id: string;
   title: string;
   setting?: string;
-  choir: Choir;
+  /** Performer of the recording. Empty when it could not be verified. */
+  choir: string;
   youtubeId: string;
+  /** Seconds into the video where the carol starts. Playback starts from 0 when unset. */
+  start?: number;
   score: string;
 }
 
@@ -18,7 +19,7 @@ const carol = ({ youtubeId = '', ...rest }: CarolInput): Carol => ({
 });
 
 export const carols: Carol[] = [
-  carol({ id: 'o-holy-night', title: 'O Holy Night', choir: 'Tenebrae' }),
+  carol({ id: 'o-holy-night', title: 'O Holy Night', choir: '', youtubeId: 'gTFG_nvreoI', start: 5 }),
   carol({ id: 'silent-night', title: 'Silent Night', choir: 'The Sixteen', youtubeId: 'zjGtlshgX4s' }),
   carol({ id: 'o-come-all-ye-faithful', title: 'O Come All Ye Faithful', choir: 'The Sixteen', youtubeId: 'oqyh9UfT7mo' }),
   carol({ id: 'hark-the-herald-angels-sing', title: 'Hark! The Herald Angels Sing', choir: 'The Sixteen', youtubeId: 'JBmCsPSYLnE' }),
@@ -32,8 +33,8 @@ export const carols: Carol[] = [
   carol({ id: 'god-rest-ye-merry-gentlemen', title: 'God Rest Ye Merry, Gentlemen', choir: 'The Sixteen', youtubeId: '_smCqPFIokw' }),
   carol({ id: 'good-king-wenceslas', title: 'Good King Wenceslas', choir: 'The Sixteen', youtubeId: '65oI3u506VY' }),
   carol({ id: 'the-first-nowell', title: 'The First Nowell', choir: 'The Sixteen', youtubeId: 'EnswOxF1UXE' }),
-  carol({ id: 'we-three-kings', title: 'We Three Kings', choir: 'Tenebrae' }),
-  carol({ id: 'joy-to-the-world', title: 'Joy to the World', choir: 'Tenebrae' }),
+  carol({ id: 'we-three-kings', title: 'We Three Kings', choir: 'Magdalen College Choir, Oxford', youtubeId: '7jS3CGPpcHk', start: 4 }),
+  carol({ id: 'joy-to-the-world', title: 'Joy to the World', choir: 'The Cambridge Singers', youtubeId: 'GP1L-QgXWCg', start: 13 }),
   carol({ id: 'while-shepherds-watched', title: 'While Shepherds Watched', choir: 'The Sixteen', youtubeId: 'hHyIagxehxY' }),
   carol({ id: 'carol-of-the-bells', title: 'Carol of the Bells', choir: 'The Sixteen', youtubeId: 'z7iJpBB9BE4' }),
   carol({ id: 'o-come-o-come-emmanuel', title: 'O Come, O Come, Emmanuel', choir: 'The Sixteen', youtubeId: 'ZZJkZc7Hph4' }),
