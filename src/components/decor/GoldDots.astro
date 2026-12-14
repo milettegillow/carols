@@ -1,0 +1,31 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+// [left %, top %, size px]
+const dots: Array<[number, number, number]> = [
+  [6, 22, 4], [14, 38, 3], [4, 55, 5], [11, 70, 3], [20, 86, 4],
+  [93, 24, 3], [86, 36, 5], [96, 48, 3], [89, 62, 4], [94, 76, 3],
+  [27, 18, 3], [72, 17, 3], [35, 93, 3], [64, 95, 4], [50, 89, 2],
+  [18, 50, 2], [82, 52, 2], [8, 92, 2], [78, 84, 3],
+];
+---
+
+<div class={`pointer-events-none ${className}`} aria-hidden="true">
+  {
+    dots.map(([left, top, size]) => (
+      <svg
+        class="absolute opacity-60"
+        style={`left:${left}%;top:${top}%`}
+        width={size}
+        height={size}
+        viewBox="0 0 2 2"
+      >
+        <circle cx="1" cy="1" r="1" fill="var(--color-gold)" />
+      </svg>
+    ))
+  }
+</div>

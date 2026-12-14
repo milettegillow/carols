@@ -1,0 +1,99 @@
+---
+import { HOLLY_LEAF } from './shapes';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const SWAG_WIDTH = 300;
+const SWAG_COUNT = 8;
+const TOP = 8;
+const SAG = 46;
+const WIDTH = SWAG_WIDTH * SWAG_COUNT;
+
+type Point = { x: number; y: number };
+
+const point = (x0: number, t: number, drop = 0): Point => {
+  const p0 = { x: x0, y: TOP + drop };
+  const p1 = { x: x0 + SWAG_WIDTH / 2, y: TOP + SAG * 2 + drop };
+  const p2 = { x: x0 + SWAG_WIDTH, y: TOP + drop };
+  const u = 1 - t;
+  return {
+    x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+    y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y,
+  };
+};
+
+const tangent = (t: number): number => {
+  const dx = 2 * (1 - t) * (SWAG_WIDTH / 2) + 2 * t * (SWAG_WIDTH / 2);
+  const dy = 2 * (1 - t) * (SAG * 2) + 2 * t * (-SAG * 2);
+  return (Math.atan2(dy, dx) * 180) / Math.PI;
+};
+
+const swags = Array.from({ length: SWAG_COUNT }, (_, i) => i * SWAG_WIDTH);
+
+const leaves = swags.flatMap((x0) =>
+  Array.from({ length: 13 }, (_, i) => {
+    const t = i / 12;
+    const p = point(x0, t);
+    const side = i % 2 === 0 ? -1 : 1;
+    const angle = tangent(t) + side * 55;
+    const fill = i % 3 === 0 ? 'var(--color-holly-dark)' : 'var(--color-holly)';
+    return { ...p, angle, fill, scale: 0.85 + ((i * 7) % 4) * 0.06 };
+  }),
+);
+
+const swagPath = (drop: number) =>
+  swags
+    .map((x0) => {
+      const c = point(x0, 0.5, drop);
+      const ctrlY = 2 * c.y - (TOP + drop);
+      return `M${x0} ${TOP + drop} Q${x0 + SWAG_WIDTH / 2} ${ctrlY} ${x0 + SWAG_WIDTH} ${TOP + drop}`;
+    })
+    .join(' ');
+
+const berryClusters = [
+  ...swags.map((x0) => point(x0, 0.5)),
+  ...swags.map((x0) => point(x0, 0)),
+  point(WIDTH - SWAG_WIDTH, 1),
+];
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${WIDTH} 110`}
+  preserveAspectRatio="xMidYMin slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={swagPath(0)} fill="none" stroke="var(--color-holly-dark)" stroke-width="3" />
+  {
+    leaves.map((leaf) => (
+      <g transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle}) scale(${leaf.scale})`}>
+        <path d={HOLLY_LEAF} fill={leaf.fill} stroke="var(--color-holly-dark)" stroke-width="0.8" />
+        <path d="M1 0 L29 0" stroke="var(--color-holly-dark)" stroke-width="0.8" />
+      </g>
+    ))
+  }
+  <path
+    d={swagPath(4)}
+    fill="none"
+    stroke="var(--color-gold)"
+    stroke-width="2.5"
+    stroke-dasharray="9 6"
+  />
+  {
+    berryClusters.map(({ x, y }) => (
+      <g transform={`translate(${x} ${y + 4})`}>
+        <circle cx="-4" cy="0" r="4" fill="var(--color-berry)" />
+        <circle cx="4" cy="-1" r="4" fill="var(--color-berry)" />
+        <circle cx="0" cy="5" r="4" fill="var(--color-berry)" />
+        <circle cx="-5" cy="-1.5" r="1.1" fill="var(--color-cream)" opacity="0.7" />
+        <circle cx="3" cy="-2.5" r="1.1" fill="var(--color-cream)" opacity="0.7" />
+        <circle cx="-1" cy="3.5" r="1.1" fill="var(--color-cream)" opacity="0.7" />
+      </g>
+    ))
+  }
+</svg>

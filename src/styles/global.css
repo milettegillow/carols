@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-oxblood: #2a0a0e;
+  --color-cream: #f3e9d2;
+  --color-gold: #c9a54a;
+  --color-holly: #3f6b3a;
+  --color-holly-dark: #1f3d1c;
+  --color-berry: #b3202a;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: Georgia, "Times New Roman", serif;
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  html {
+    background-color: var(--color-oxblood);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-cream);
+    background-color: var(--color-oxblood);
+  }
+
+  button {
+    cursor: pointer;
+  }
+}

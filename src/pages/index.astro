@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CarolCard from '../components/CarolCard.astro';
+import HollyGarland from '../components/decor/HollyGarland.astro';
+import HollySprig from '../components/decor/HollySprig.astro';
+import Robin from '../components/decor/Robin.astro';
+import GoldStar from '../components/decor/GoldStar.astro';
+import GoldDots from '../components/decor/GoldDots.astro';
+import { carols } from '../data/carols';
+
+const [left, right] = carols;
+---
+
+<Layout>
+  <div class="relative min-h-screen overflow-hidden">
+    <GoldDots class="absolute inset-0" />
+    <HollyGarland class="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24" />
+    <HollySprig class="pointer-events-none absolute -top-1 -left-2 w-20 md:w-28" />
+    <HollySprig class="pointer-events-none absolute -top-1 -right-2 w-20 md:w-28" flip />
+    <Robin class="pointer-events-none absolute bottom-3 left-2 w-16 md:bottom-6 md:left-6 md:w-24" />
+    <GoldStar class="pointer-events-none absolute right-3 bottom-4 w-12 md:right-8 md:bottom-8 md:w-16" />
+
+    <main class="relative mx-auto flex max-w-[640px] flex-col items-center px-4 pt-28 pb-32 md:pt-36">
+      <h1 class="text-center font-display text-4xl font-normal text-cream md:text-5xl">Which carol?</h1>
+      <p class="mt-2 text-center font-display text-xl text-gold italic md:text-2xl">this, or that</p>
+
+      <div class="mt-12 grid w-full grid-cols-2 gap-[22px] md:mt-14 md:gap-12">
+        <CarolCard carol={left} sprigCorner="left" />
+        <CarolCard carol={right} sprigCorner="right" />
+      </div>
+
+      <button
+        type="button"
+        class="mt-12 border border-gold bg-transparent px-8 py-2 font-display text-lg text-gold transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+      >
+        Pass
+      </button>
+    </main>
+  </div>
+</Layout>

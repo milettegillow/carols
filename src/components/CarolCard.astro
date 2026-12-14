@@ -1,0 +1,38 @@
+---
+import type { Carol } from '../data/carols';
+import HollySprig from './decor/HollySprig.astro';
+
+interface Props {
+  carol: Carol;
+  sprigCorner?: 'left' | 'right';
+}
+
+const { carol, sprigCorner = 'left' } = Astro.props;
+const sprigPosition = sprigCorner === 'left' ? '-left-4 -top-5' : '-right-4 -top-5';
+---
+
+<article
+  class="relative flex flex-col items-center border border-gold bg-cream px-2.5 pt-7 pb-4 text-center text-oxblood outline-1 outline-offset-3 outline-gold outline-solid sm:px-5 sm:pt-9 sm:pb-6"
+  data-carol-id={carol.id}
+>
+  <HollySprig
+    class={`pointer-events-none absolute w-12 sm:w-16 ${sprigPosition}`}
+    flip={sprigCorner === 'right'}
+  />
+  <h2 class="font-display text-[1.05rem] leading-snug font-medium sm:text-xl">
+    {carol.title}{carol.setting && ` (${carol.setting})`}
+  </h2>
+  <div class="mt-auto pt-4">
+    <div class="h-10 w-[140px] max-w-full border border-gold/40" data-score={carol.score}></div>
+  </div>
+  <button
+    type="button"
+    class="mt-4 inline-flex items-center gap-2 bg-oxblood px-4 py-2 font-display text-gold transition-colors hover:bg-[#3d1016] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+    data-listen={carol.youtubeId}
+  >
+    <svg class="h-3 w-3" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+      <path d="M1 0 L10 5 L1 10 Z" fill="currentColor" />
+    </svg>
+    Listen
+  </button>
+</article>

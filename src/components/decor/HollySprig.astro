@@ -1,0 +1,37 @@
+---
+import { HOLLY_LEAF } from './shapes';
+
+interface Props {
+  class?: string;
+  flip?: boolean;
+}
+
+const { class: className = '', flip = false } = Astro.props;
+
+const leaves = [
+  { angle: -160, fill: 'var(--color-holly)' },
+  { angle: -95, fill: 'var(--color-holly-dark)' },
+  { angle: -30, fill: 'var(--color-holly)' },
+];
+---
+
+<svg class={className} viewBox="0 0 80 64" aria-hidden="true" focusable="false">
+  <g transform={flip ? 'translate(80 0) scale(-1 1)' : undefined}>
+    <g transform="translate(40 40)">
+      {
+        leaves.map(({ angle, fill }) => (
+          <g transform={`rotate(${angle}) scale(1.15)`}>
+            <path d={HOLLY_LEAF} fill={fill} stroke="var(--color-holly-dark)" stroke-width="0.8" />
+            <path d="M1 0 L29 0" stroke="var(--color-holly-dark)" stroke-width="0.8" />
+          </g>
+        ))
+      }
+      <circle cx="-4" cy="2" r="5" fill="var(--color-berry)" />
+      <circle cx="5" cy="1" r="5" fill="var(--color-berry)" />
+      <circle cx="0" cy="9" r="5" fill="var(--color-berry)" />
+      <circle cx="-5.5" cy="0.5" r="1.4" fill="var(--color-cream)" opacity="0.7" />
+      <circle cx="3.5" cy="-0.5" r="1.4" fill="var(--color-cream)" opacity="0.7" />
+      <circle cx="-1.5" cy="7.5" r="1.4" fill="var(--color-cream)" opacity="0.7" />
+    </g>
+  </g>
+</svg>
