@@ -1,25 +1,44 @@
 ---
-import HollyGarland from './decor/HollyGarland.astro';
-import HollyCorner from './decor/HollyCorner.astro';
-import HollySprig from './decor/HollySprig.astro';
-import Robin from './decor/Robin.astro';
-import GoldStar from './decor/GoldStar.astro';
-import GoldDots from './decor/GoldDots.astro';
-
-const shadow = 'drop-shadow-[2px_3px_3px_rgb(0_0_0_/_0.45)]';
+import Scrap from './Scrap.astro';
 ---
 
 <div class="relative min-h-screen overflow-hidden">
-  <GoldDots class="absolute inset-0" />
-  <HollyGarland class="pointer-events-none absolute inset-x-0 top-0 h-16 w-full md:h-24" />
-  <HollyCorner class={`pointer-events-none absolute top-0 -left-2 w-16 md:w-32 ${shadow}`} />
-  <HollyCorner class={`pointer-events-none absolute top-0 -right-2 w-16 md:w-32 ${shadow}`} flip />
-  <Robin class={`pointer-events-none absolute bottom-4 left-3 w-24 md:bottom-8 md:left-8 md:w-40 ${shadow}`} />
-  <GoldStar class="pointer-events-none absolute right-3 bottom-4 w-12 md:right-8 md:bottom-8 md:w-16" />
+  <!--
+    Scrapbook decorations. The top band stays inside main's top padding and the bottom clusters inside its bottom
+    padding, so they never reach the content. Anything taller sits in the side margins, which only exist from lg.
+  -->
+  <div class="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true">
+    <!-- Corner piles reach further down from lg, where they sit beside the content column rather than above it. -->
+    <Scrap name="holly-basket" turn={6} class="absolute top-[50px] left-[-22px] hidden w-[200px] lg:block xl:w-[220px]" />
+    <Scrap name="holly-spray" turn={-8} class="absolute top-[-14px] left-[-18px] w-[124px] md:top-[-22px] md:left-[-26px] md:w-[200px] lg:left-[-34px] lg:w-[230px]" />
+    <Scrap name="holly-basket" turn={6} class="absolute top-[-2px] left-[62px] w-[112px] md:top-[-6px] md:left-[118px] md:w-[176px] lg:hidden" />
+    <Scrap name="bell-holly" turn={-5} flip class="absolute top-[-4px] left-[150px] hidden w-[170px] lg:block xl:left-[170px]" />
+    <Scrap name="holly-sledge" turn={-4} class="absolute top-[4px] left-[28%] hidden w-[165px] lg:block" />
+    <Scrap name="cherub-bells" turn={-3} class="absolute top-[-8px] left-1/2 w-[132px] -translate-x-1/2 md:top-[-14px] md:w-[210px] lg:w-[230px]" />
+    <Scrap name="holly-spray" turn={5} flip class="absolute top-[-16px] right-[56px] w-[110px] md:top-[-24px] md:right-[150px] md:w-[180px] lg:right-[27%]" />
+    <Scrap name="holly-basket" turn={-5} flip class="absolute top-[-6px] right-[160px] hidden w-[170px] lg:block xl:right-[180px]" />
+    <Scrap name="bell-holly" turn={8} class="absolute top-[36px] right-[-10px] hidden w-[200px] lg:block xl:w-[215px]" />
+    <Scrap name="holly-spray" turn={9} flip class="absolute top-[-24px] right-[-34px] hidden w-[230px] lg:block" />
+    <Scrap name="bell-holly" turn={8} class="absolute top-[-4px] right-[-16px] w-[124px] md:top-[-6px] md:right-[-22px] md:w-[196px] lg:hidden" />
+  </div>
 
-  <!-- Scattered scraps, only where the side margins are wide enough to keep clear of the cards. -->
-  <HollySprig class={`pointer-events-none absolute top-[38%] left-[3%] hidden w-28 rotate-[-14deg] lg:block ${shadow}`} />
-  <HollySprig class={`pointer-events-none absolute top-[62%] right-[4%] hidden w-24 rotate-[18deg] lg:block ${shadow}`} flip />
+  <div class="pointer-events-none absolute top-0 bottom-0 left-0 hidden w-[200px] lg:block" aria-hidden="true">
+    <Scrap name="angels" turn={-6} class="absolute top-[30%] left-[22px] w-[150px] xl:left-[48px] xl:w-[170px]" />
+    <Scrap name="holly-sledge" turn={5} class="absolute top-[58%] left-[18px] w-[150px] xl:left-[56px]" />
+  </div>
+  <div class="pointer-events-none absolute top-0 right-0 bottom-0 hidden w-[200px] lg:block" aria-hidden="true">
+    <Scrap name="holly-basket" turn={7} flip class="absolute top-[40%] right-[20px] w-[150px] xl:right-[52px] xl:w-[165px]" />
+  </div>
+
+  <div class="pointer-events-none absolute bottom-0 left-0" aria-hidden="true">
+    <Scrap name="roses" turn={7} class="absolute bottom-[-10px] left-[50px] w-[124px] md:left-[66px] md:w-[150px] lg:bottom-[-12px] lg:left-[96px] lg:w-[190px]" />
+    <Scrap name="robin" turn={-6} class="absolute bottom-[6px] left-[2px] w-[80px] md:left-[8px] md:w-[96px] lg:bottom-[18px] lg:left-[22px] lg:w-[140px] xl:left-[44px] xl:w-[160px]" />
+  </div>
+  <div class="pointer-events-none absolute right-0 bottom-0" aria-hidden="true">
+    <Scrap name="bell-holly" turn={-8} class="absolute right-[60px] bottom-[-6px] w-[120px] md:right-[74px] md:w-[150px] lg:right-[122px] lg:bottom-[-8px] lg:w-[200px]" />
+    <Scrap name="father-christmas" turn={5} class="absolute right-[10px] bottom-[6px] w-[78px] md:w-[86px] lg:right-[28px] lg:bottom-[16px] lg:w-[130px] xl:right-[48px] xl:w-[150px]" />
+  </div>
+
   <slot name="overlay" />
 
   <main class="relative mx-auto flex max-w-[640px] flex-col items-center px-4 pt-28 pb-32 md:pt-36">

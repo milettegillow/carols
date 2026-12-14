@@ -4,12 +4,19 @@ Every image below is public domain. Thank you to Wikimedia Commons and hymnary.o
 
 ## Victorian scraps
 
+Each scrap is cut out from its card or sheet onto a transparent background, with a thin white die-cut edge, and compressed to WebP.
+
 | Image | Used for | Source | Licence |
 |---|---|---|---|
-| Rosa M. Towne, "Holly and Mistletoe", from *Plant Lore of Shakespeare* (19th century) | `public/scraps/holly-corner.webp`, `public/scraps/holly-sprig.webp`: corner sprigs, card sprigs, ranking and winner sprigs, scattered scraps, link preview. Cut from its paper background. | https://commons.wikimedia.org/wiki/File:Holly_and_Mistletoe.jpg | Public domain |
-| Archibald Thorburn, "Robin", plate from Lord Lilford's *Coloured Figures of the Birds of the British Islands* (1885 to 1897), lithograph by W. Greve | `public/scraps/robin.webp`: robin bottom left, link preview. Cut as an oval vignette with a gold rim. | https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10036178774).jpg | Public domain |
-
-The holly garland, gold star, gold dots and crown are original SVG drawings made for this site.
+| Father Christmas with lantern and sack, 19th-century card, possibly by Jenny Nyström (Minnesota Historical Society) | `public/scraps/father-christmas.webp`: bottom-right cluster, link preview | https://commons.wikimedia.org/wiki/File:Santa_image,_19th_century.jpg | Public domain |
+| Holly with berries, "Merry Christmas" card, L. Prang & Co. (1897) | `public/scraps/holly-spray.webp`: top band, card corners, top three rankings, link preview | https://commons.wikimedia.org/wiki/File:Merry_Christmas_card,_1897.jpg | Public domain |
+| Gold bell with holly, "New Year Greeting", Ellen H. Clapsaddle, International Art Publishing Co. (1907) | `public/scraps/bell-holly.webp`: top band, bottom-right cluster, link preview | https://commons.wikimedia.org/wiki/File:%22New_Year_Greeting.%22.jpg | Public domain |
+| Cherubs above gold bells, "Happy Christmas Greetings" postcard, c. 1900s (Nellie Murrell Collection) | `public/scraps/cherub-bells.webp`: top band, link preview | https://commons.wikimedia.org/wiki/File:%22Happy_Christmas_Greetings%22_-_Christmas_postcard._Nellie_Murrell_Collection,_Australia_c._1900s.jpg | Public domain |
+| Basket of holly with a pink bow, early Christmas postcard | `public/scraps/holly-basket.webp`: top band, right margin, link preview | https://commons.wikimedia.org/wiki/File:Postcard_-_buon_natale_-_buone_feste_-_buon_anno_(54210484980).jpg | Public domain |
+| Sledge of holly with a red bow, "A Merry Christmas", Ellen Clapsaddle (1907) | `public/scraps/holly-sledge.webp`: top band, left margin | https://commons.wikimedia.org/wiki/File:A_Merry_Christmas._(Sled_with_holly).jpg | Public domain |
+| Robin under a fir branch with candles and baubles, chromolithograph Christmas trade card | `public/scraps/robin.webp`: bottom-left cluster, link preview | https://commons.wikimedia.org/wiki/File:Victorian_Christmas_Trade_Card.jpg | Public domain |
+| Wild roses, "A Happy Christmas to you" postcard, Raphael Tuck & Sons | `public/scraps/roses.webp`: bottom-left cluster, link preview | https://commons.wikimedia.org/wiki/File:Floral_Christmas_postcard.jpg | Public domain |
+| Two angels with violin and harp, Victorian German die-cut scrap | `public/scraps/angels.webp`: left margin. `public/scraps/angel-violin.webp` and `public/scraps/angel-harp.webp`: the same scrap split in two, either side of the winner's title | https://commons.wikimedia.org/wiki/File:Victorian_angels_tp.jpg | Public domain |
 
 ## Score images
 

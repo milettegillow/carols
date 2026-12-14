@@ -1,0 +1,28 @@
+---
+/** A paper scrap pasted onto the page: slightly turned, with a soft shadow. Size and position come from `class`. */
+import { SCRAPS, type ScrapName } from '../lib/scraps';
+
+interface Props {
+  name: ScrapName;
+  class?: string;
+  /** Degrees, between -10 and 10. */
+  turn?: number;
+  flip?: boolean;
+}
+
+const { name, class: className = '', turn = 0, flip = false } = Astro.props;
+const { src, width, height } = SCRAPS[name];
+const style = [`rotate: ${turn}deg`, flip && 'scale: -1 1'].filter(Boolean).join('; ');
+---
+
+<img
+  class:list={['scrap pointer-events-none h-auto max-w-none select-none', className]}
+  src={src}
+  alt=""
+  width={width}
+  height={height}
+  decoding="async"
+  aria-hidden="true"
+  draggable="false"
+  style={style}
+/>

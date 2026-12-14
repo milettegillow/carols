@@ -3,8 +3,7 @@ import type { Ranked } from '../lib/rankings';
 import { displayTitle } from '../lib/format';
 import CarolCard from './CarolCard.astro';
 import RankingPanel from './RankingPanel.astro';
-import Crown from './decor/Crown.astro';
-import HollySprig from './decor/HollySprig.astro';
+import Scrap from './Scrap.astro';
 
 interface Props {
   rankings: Ranked[];
@@ -17,13 +16,12 @@ const winner = rankings[0]!;
 <section class="flex w-full flex-col items-center" data-winner>
   <p class="text-center font-display text-2xl text-gold italic md:text-3xl">And the winner is</p>
 
-  <Crown class="mt-8 w-20 md:w-24" />
-  <div class="mt-3 flex w-full items-center justify-center gap-2 sm:gap-4">
-    <HollySprig class="w-12 shrink-0 sm:w-16 md:w-20" />
+  <div class="mt-8 flex w-full items-center justify-center gap-2 sm:gap-4">
+    <Scrap name="angel-violin" turn={-6} class="w-14 shrink-0 sm:w-20 md:w-24" />
     <h1 class="text-center font-display text-4xl leading-tight font-normal text-cream sm:text-5xl md:text-6xl">
       {displayTitle(winner)}
     </h1>
-    <HollySprig class="w-12 shrink-0 sm:w-16 md:w-20" flip />
+    <Scrap name="angel-harp" turn={6} class="w-14 shrink-0 sm:w-20 md:w-24" />
   </div>
 
   <div class="mt-12 w-full max-w-[280px]" data-winner-card>

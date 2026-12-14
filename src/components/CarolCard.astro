@@ -1,5 +1,5 @@
 ---
-import HollySprig from './decor/HollySprig.astro';
+import Scrap from './Scrap.astro';
 import type { Carol } from '../data/carols';
 import { displayTitle } from '../lib/format';
 
@@ -11,7 +11,7 @@ interface Props {
 
 const { side, carol } = Astro.props;
 const voteable = !carol;
-const sprigPosition = side === 'left' ? '-left-5 -top-6' : '-right-5 -top-6';
+const cornerPosition = side === 'left' ? '-left-5' : '-right-5';
 ---
 
 <article
@@ -22,14 +22,16 @@ const sprigPosition = side === 'left' ? '-left-5 -top-6' : '-right-5 -top-6';
   data-side={side}
   data-carol-id={carol?.id}
 >
-  <HollySprig
-    class={`pointer-events-none absolute w-16 drop-shadow-[1px_2px_2px_rgb(0_0_0_/_0.3)] sm:w-20 ${sprigPosition}`}
+  <Scrap
+    name="holly-spray"
+    turn={side === 'left' ? -9 : 9}
     flip={side === 'right'}
+    class={`absolute -top-4 w-14 sm:-top-5 sm:w-[72px] ${cornerPosition}`}
   />
   <h2 class="font-display text-[1.05rem] leading-snug font-medium sm:text-xl" data-title>
     {carol && displayTitle(carol)}
   </h2>
-  <div class="mt-auto w-full pt-4" data-score>
+  <div class="w-full pt-3 pb-4" data-score>
     <img
       class="block h-auto w-full mix-blend-multiply"
       src={carol?.score}
@@ -51,7 +53,7 @@ const sprigPosition = side === 'left' ? '-left-5 -top-6' : '-right-5 -top-6';
   <button
     type="button"
     class:list={[
-      'mt-4 inline-flex items-center gap-2 bg-oxblood px-4 py-2 font-display text-gold transition-colors hover:bg-[#3d1016] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold',
+      'mt-auto inline-flex items-center gap-2 bg-oxblood px-4 py-2 font-display text-gold transition-colors hover:bg-[#3d1016] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold',
     ]}
     hidden={carol ? !carol.youtubeId : undefined}
     data-listen

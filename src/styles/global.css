@@ -42,3 +42,10 @@
     cursor: pointer;
   }
 }
+
+@layer components {
+  /* Paper pasted onto the page. */
+  .scrap {
+    filter: drop-shadow(1px 3px 3px rgb(0 0 0 / 0.5));
+  }
+}

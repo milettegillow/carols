@@ -1,7 +1,7 @@
 ---
 import type { Ranked } from '../lib/rankings';
 import { displayTitle } from '../lib/format';
-import HollySprig from './decor/HollySprig.astro';
+import Scrap from './Scrap.astro';
 
 interface Props {
   rankings: Ranked[];
@@ -20,7 +20,7 @@ const { rankings, class: className = '' } = Astro.props;
         <span class="relative flex h-12 w-12 shrink-0 items-center justify-center bg-oxblood font-display text-2xl text-gold sm:h-14 sm:w-14 sm:text-3xl">
           {carol.rank}
           {carol.rank <= 3 && (
-            <HollySprig class="pointer-events-none absolute -top-3 -right-5 w-10 sm:w-12" flip />
+            <Scrap name="holly-spray" turn={-8} class="absolute -top-3 -left-4 w-10 sm:-left-5 sm:w-12" />
           )}
         </span>
         <span class="pl-2 font-display text-lg leading-snug font-medium sm:text-xl">{displayTitle(carol)}</span>
