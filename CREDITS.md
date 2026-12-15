@@ -58,5 +58,5 @@ Each image is the first system of the score, cropped, converted to greyscale and
 | In Dulci Jubilo | In dulci jubilo score: https://commons.wikimedia.org/wiki/File:In_dulci_jubilo.jpg | Public domain |
 | Jesus Christ the Apple Tree | Jeremiah Ingalls, "The Appletree", *The Christian Harmony* (1805), p. 81: https://commons.wikimedia.org/wiki/File:The_Christian_harmony_-_or,_songster's_companion_(IA_christianharmony00inga).pdf | Public domain |
 | In the Bleak Midwinter (Darke) | Modern engraving with a Spanish adaptation by José C. Solórzano, marked "Et in Arcadia Ego"; supplied as a downloaded image, original source not recorded | Not confirmed: the 1911 setting is public domain in the US, but this engraving and translation may not be |
-
-No score image yet: Sussex Carol, Gabriel's Message.
+| Sussex Carol | "On Christmas night all Christians sing", second version, tune noted by R. Vaughan Williams from Mrs Verrall, Monks Gate, 1904; *Journal of the Folk-Song Society*, vol. 2 (1905–06), p. 127: https://archive.org/details/journaloffolkson02folk | Public domain (published 1906) |
+| Gabriel's Message | "The angel Gabriel from heaven came", Basque carol arranged by Edgar Pettman (1922), words by S. Baring-Gould: https://commons.wikimedia.org/wiki/File:The_angel_gabriel.gif | Public domain (arrangement published 1922) |
