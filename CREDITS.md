@@ -8,15 +8,21 @@ Each scrap is cut out from its card or sheet onto a transparent background, with
 
 | Image | Used for | Source | Licence |
 |---|---|---|---|
-| Father Christmas with lantern and sack, 19th-century card, possibly by Jenny Nyström (Minnesota Historical Society) | `public/scraps/father-christmas.webp`: bottom-right cluster, link preview | https://commons.wikimedia.org/wiki/File:Santa_image,_19th_century.jpg | Public domain |
-| Holly with berries, "Merry Christmas" card, L. Prang & Co. (1897) | `public/scraps/holly-spray.webp`: top band, card corners, top three rankings, link preview | https://commons.wikimedia.org/wiki/File:Merry_Christmas_card,_1897.jpg | Public domain |
-| Gold bell with holly, "New Year Greeting", Ellen H. Clapsaddle, International Art Publishing Co. (1907) | `public/scraps/bell-holly.webp`: top band, bottom-right cluster, link preview | https://commons.wikimedia.org/wiki/File:%22New_Year_Greeting.%22.jpg | Public domain |
-| Cherubs above gold bells, "Happy Christmas Greetings" postcard, c. 1900s (Nellie Murrell Collection) | `public/scraps/cherub-bells.webp`: top band, link preview | https://commons.wikimedia.org/wiki/File:%22Happy_Christmas_Greetings%22_-_Christmas_postcard._Nellie_Murrell_Collection,_Australia_c._1900s.jpg | Public domain |
-| Basket of holly with a pink bow, early Christmas postcard | `public/scraps/holly-basket.webp`: top band, right margin, link preview | https://commons.wikimedia.org/wiki/File:Postcard_-_buon_natale_-_buone_feste_-_buon_anno_(54210484980).jpg | Public domain |
-| Sledge of holly with a red bow, "A Merry Christmas", Ellen Clapsaddle (1907) | `public/scraps/holly-sledge.webp`: top band, left margin | https://commons.wikimedia.org/wiki/File:A_Merry_Christmas._(Sled_with_holly).jpg | Public domain |
-| Robin under a fir branch with candles and baubles, chromolithograph Christmas trade card | `public/scraps/robin.webp`: bottom-left cluster, link preview | https://commons.wikimedia.org/wiki/File:Victorian_Christmas_Trade_Card.jpg | Public domain |
-| Wild roses, "A Happy Christmas to you" postcard, Raphael Tuck & Sons | `public/scraps/roses.webp`: bottom-left cluster, link preview | https://commons.wikimedia.org/wiki/File:Floral_Christmas_postcard.jpg | Public domain |
-| Two angels with violin and harp, Victorian German die-cut scrap | `public/scraps/angels.webp`: left margin. `public/scraps/angel-violin.webp` and `public/scraps/angel-harp.webp`: the same scrap split in two, either side of the winner's title | https://commons.wikimedia.org/wiki/File:Victorian_angels_tp.jpg | Public domain |
+| Father Christmas with lantern and sack, 19th-century card, possibly by Jenny Nyström (Minnesota Historical Society) | `public/scraps/father-christmas.webp`: frame, link preview | https://commons.wikimedia.org/wiki/File:Santa_image,_19th_century.jpg | Public domain |
+| Holly with berries, "Merry Christmas" card, L. Prang & Co. (1897) | `public/scraps/holly-spray.webp`: frame, card corners, top three rankings, link preview | https://commons.wikimedia.org/wiki/File:Merry_Christmas_card,_1897.jpg | Public domain |
+| Gold bell with holly, "New Year Greeting", Ellen H. Clapsaddle, International Art Publishing Co. (1907) | `public/scraps/bell-holly.webp`: frame, link preview | https://commons.wikimedia.org/wiki/File:%22New_Year_Greeting.%22.jpg | Public domain |
+| Cherubs above gold bells, "Happy Christmas Greetings" postcard, c. 1900s (Nellie Murrell Collection) | `public/scraps/cherub-bells.webp`: frame, link preview | https://commons.wikimedia.org/wiki/File:%22Happy_Christmas_Greetings%22_-_Christmas_postcard._Nellie_Murrell_Collection,_Australia_c._1900s.jpg | Public domain |
+| Basket of holly with a pink bow, early Christmas postcard | `public/scraps/holly-basket.webp`: frame, link preview | https://commons.wikimedia.org/wiki/File:Postcard_-_buon_natale_-_buone_feste_-_buon_anno_(54210484980).jpg | Public domain |
+| Robin under a fir branch with candles and baubles, chromolithograph Christmas trade card | `public/scraps/robin.webp`: frame, link preview | https://commons.wikimedia.org/wiki/File:Victorian_Christmas_Trade_Card.jpg | Public domain |
+| Wild roses, "A Happy Christmas to you" postcard, Raphael Tuck & Sons | `public/scraps/roses.webp`: frame, link preview | https://commons.wikimedia.org/wiki/File:Floral_Christmas_postcard.jpg | Public domain |
+| Two angels with violin and harp, Victorian German die-cut scrap | `public/scraps/angels.webp`: frame. `public/scraps/angel-violin.webp` and `public/scraps/angel-harp.webp`: the same scrap split in two, either side of the winner's title | https://commons.wikimedia.org/wiki/File:Victorian_angels_tp.jpg | Public domain |
+| Pansies, chromolithograph plate, *The Flowers of Shakespeare* (1883) | `public/scraps/pansies.webp`: frame | https://commons.wikimedia.org/wiki/File:The_Flowers_of_Shakespeare_07.jpg | Public domain |
+| Holly with berries, chromolithograph plate, *The Flowers of Shakespeare* (1883) | `public/scraps/holly-sprig.webp`: frame | https://commons.wikimedia.org/wiki/File:The_Flowers_of_Shakespeare_23.jpg | Public domain |
+| Rose hips and acorns, chromolithograph plate, *The Flowers of Shakespeare* (1883) | `public/scraps/hips.webp`: frame | https://commons.wikimedia.org/wiki/File:The_Flowers_of_Shakespeare_31.jpg | Public domain |
+| Red and white roses, chromolithograph plate, *The Flowers of Shakespeare* (1883) | `public/scraps/red-white-roses.webp`: frame | https://commons.wikimedia.org/wiki/File:The_Flowers_of_Shakespeare_34.jpg | Public domain |
+| Poppies, chromolithograph plate, *The Flowers of Shakespeare* (1883) | `public/scraps/poppies.webp`: frame | https://commons.wikimedia.org/wiki/File:The_Flowers_of_Shakespeare_35.jpg | Public domain |
+
+The five *Flowers of Shakespeare* bouquets are cut from book plates rather than sold as scraps, chosen to match the scraps' chromolithograph style.
 
 ## Score images
 

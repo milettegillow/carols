@@ -1,72 +1,24 @@
 ---
 /**
- * The page inside a scrapbook frame. The top and bottom bands sit in the page flow, so the content between them is
- * centred in whatever height is left and can never run under them. From md, side strips run down both edges and
- * the content is padded clear of them. Band sizes are in --b units, strip sizes in --s units.
+ * The page inside a scrapbook frame. Blocks as deep as the top and bottom bands' reach sit in the page flow, so the
+ * content between them is centred in whatever height is left and can never run under the frame. From md the frame
+ * also runs down both sides, and the content is padded clear of it.
+ *
+ * The frame itself is laid out in the browser by layoutFrame, since it depends on the page's size, and laid out
+ * again when that changes. --db is the top and bottom band depth and --ds the side band depth.
  */
-import { band, strip, BAND_DEPTH, STRIP_DEPTH, type FrameScrap } from '../lib/frame';
-import { SCRAPS } from '../lib/scraps';
+import { REACH } from '../lib/frame';
 
-interface Props {
-  /** Long pages need longer side strips. */
-  long?: boolean;
-}
-
-const { long = false } = Astro.props;
-
-const HALF_SPAN = 6.8;
-const top = band(11, HALF_SPAN);
-const bottom = band(29, HALF_SPAN);
-const left = strip(5, long ? 48 : 26);
-const right = strip(17, long ? 48 : 26);
-
-/** Bands hold enough scraps for a 1920px screen; hide the ones beyond the edges of narrower screens. */
-function reach(s: FrameScrap): string {
-  const gap = s.along > 0 ? s.along : Math.max(0, -(s.along + s.width));
-  if (gap < 2.1) return '';
-  if (gap < 3) return 'hidden md:block';
-  if (gap < 4) return 'hidden lg:block';
-  if (gap < 4.4) return 'hidden xl:block';
-  if (gap < 5.2) return 'hidden 2xl:block';
-  return 'hidden min-[1700px]:block';
-}
-
-const look = (s: FrameScrap) => `rotate: ${s.turn}deg;${s.flip ? ' scale: -1 1;' : ''}`;
-const bandStyle = (s: FrameScrap, edge: 'top' | 'bottom') =>
-  `left: calc(50% + ${s.along.toFixed(3)} * var(--b)); ${edge}: calc(${s.across.toFixed(3)} * var(--b)); width: calc(${s.width.toFixed(3)} * var(--b)); ${look(s)}`;
-const stripStyle = (s: FrameScrap, edge: 'left' | 'right') =>
-  `top: calc(${s.along.toFixed(3)} * var(--s)); ${edge}: calc(${s.across.toFixed(3)} * var(--s)); width: calc(${s.width.toFixed(3)} * var(--s)); ${look(s)}`;
-
-const img = (name: keyof typeof SCRAPS) => SCRAPS[name];
+const reserve = `height: calc(var(--db) * ${REACH})`;
 ---
 
 <div
-  class="relative flex min-h-dvh flex-col overflow-hidden [--b:112px] [--s:72px] md:[--b:124px] lg:[--b:136px] lg:[--s:100px] xl:[--b:150px] xl:[--s:118px] 2xl:[--s:132px]"
+  class="relative flex min-h-dvh flex-col overflow-hidden [--db:84px] [--s:72px] md:[--db:92px] md:[--ds:64px] lg:[--db:100px] lg:[--ds:80px] lg:[--s:100px] xl:[--db:112px] xl:[--ds:92px] xl:[--s:118px] 2xl:[--ds:100px] 2xl:[--s:132px]"
+  data-shell
 >
-  <!-- Side strips, from md. They run the full height, under the bands at the corners. -->
-  <div class="pointer-events-none absolute inset-y-0 left-0 hidden md:block" style={`width: calc(${STRIP_DEPTH} * var(--s))`} aria-hidden="true" data-frame>
-    {left.map((s) => <img class="scrap absolute h-auto max-w-none select-none" src={s.src} alt="" loading="lazy" decoding="async" style={stripStyle(s, 'left')} />)}
-  </div>
-  <div class="pointer-events-none absolute inset-y-0 right-0 hidden md:block" style={`width: calc(${STRIP_DEPTH} * var(--s))`} aria-hidden="true" data-frame>
-    {right.map((s) => <img class="scrap absolute h-auto max-w-none select-none" src={s.src} alt="" loading="lazy" decoding="async" style={stripStyle({ ...s, flip: !s.flip }, 'right')} />)}
-  </div>
+  <div class="pointer-events-none absolute inset-0 isolate z-[1]" aria-hidden="true" data-frame></div>
 
-  <!-- Featured scraps at the corners on wider screens, inside the strips' reach. -->
-  <div class="pointer-events-none absolute inset-0 z-[1] hidden md:block" aria-hidden="true" data-corner>
-    <img class="scrap absolute h-auto max-w-none" src={img('angels').src} alt="" style="left: calc(-0.2 * var(--s)); top: calc(0.75 * var(--b)); width: calc(1.25 * var(--s)); rotate: -8deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('cherub-bells').src} alt="" style="right: calc(-0.25 * var(--s)); top: calc(0.72 * var(--b)); width: calc(1.3 * var(--s)); rotate: 9deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('robin').src} alt="" style="left: calc(-0.12 * var(--s)); bottom: calc(0.58 * var(--b)); width: calc(1.3 * var(--s)); rotate: -7deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('father-christmas').src} alt="" style="right: calc(-0.05 * var(--s)); bottom: calc(0.55 * var(--b)); width: calc(1.2 * var(--s)); rotate: 6deg" />
-  </div>
-
-  <div class="pointer-events-none relative z-[2] shrink-0" style={`height: calc(${BAND_DEPTH} * var(--b))`} aria-hidden="true" data-frame>
-    {top.map((s) => <img class:list={['scrap absolute h-auto max-w-none select-none', reach(s)]} src={s.src} alt="" decoding="async" style={bandStyle(s, 'top')} />)}
-    <!-- Corners: the densest piles. -->
-    <img class="scrap absolute h-auto max-w-none" src={img('holly-basket').src} alt="" style="left: calc(-0.28 * var(--b)); top: calc(-0.12 * var(--b)); width: calc(1.12 * var(--b)); rotate: -7deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('holly-spray').src} alt="" style="left: calc(-0.35 * var(--b)); top: calc(-0.2 * var(--b)); width: calc(0.95 * var(--b)); rotate: 10deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('bell-holly').src} alt="" style="right: calc(-0.3 * var(--b)); top: calc(-0.08 * var(--b)); width: calc(1.12 * var(--b)); rotate: 8deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('holly-spray').src} alt="" style="right: calc(-0.32 * var(--b)); top: calc(-0.22 * var(--b)); width: calc(0.92 * var(--b)); rotate: -9deg; scale: -1 1" />
-  </div>
+  <div class="shrink-0" style={reserve} aria-hidden="true"></div>
 
   <div class="relative z-10 flex flex-1 flex-col px-5 md:px-[calc(var(--s)*1.18+14px)]">
     <slot name="overlay" />
@@ -75,11 +27,53 @@ const img = (name: keyof typeof SCRAPS) => SCRAPS[name];
     </main>
   </div>
 
-  <div class="pointer-events-none relative z-[2] shrink-0" style={`height: calc(${BAND_DEPTH} * var(--b))`} aria-hidden="true" data-frame>
-    {bottom.map((s) => <img class:list={['scrap absolute h-auto max-w-none select-none', reach(s)]} src={s.src} alt="" decoding="async" style={bandStyle(s, 'bottom')} />)}
-    <img class="scrap absolute h-auto max-w-none" src={img('roses').src} alt="" style="left: calc(-0.3 * var(--b)); bottom: calc(-0.1 * var(--b)); width: calc(1.1 * var(--b)); rotate: 9deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('robin').src} alt="" style="left: calc(-0.02 * var(--b)); bottom: calc(-0.02 * var(--b)); width: calc(0.66 * var(--b)); rotate: -6deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('bell-holly').src} alt="" style="right: calc(0.25 * var(--b)); bottom: calc(-0.12 * var(--b)); width: calc(1 * var(--b)); rotate: -10deg; scale: -1 1" />
-    <img class="scrap absolute h-auto max-w-none" src={img('father-christmas').src} alt="" style="right: calc(0.02 * var(--b)); bottom: calc(0 * var(--b)); width: calc(0.6 * var(--b)); rotate: 5deg" />
-  </div>
+  <div class="shrink-0" style={reserve} aria-hidden="true"></div>
 </div>
+
+<script>
+  import { layoutFrame } from '../lib/frame';
+  import { SCRAPS } from '../data/scraps';
+
+  const wide = matchMedia('(min-width: 768px)');
+
+  function draw(shell: HTMLElement, layer: HTMLElement) {
+    const style = getComputedStyle(shell);
+    const width = shell.clientWidth;
+    const height = shell.offsetHeight;
+    const path = layoutFrame({
+      width,
+      height,
+      bandDepth: parseFloat(style.getPropertyValue('--db')),
+      sideDepth: wide.matches ? parseFloat(style.getPropertyValue('--ds')) : 0,
+    });
+    const imgs = Array.from(layer.children) as HTMLImageElement[];
+    path.forEach((p, i) => {
+      let img = imgs[i];
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'scrap absolute max-w-none select-none';
+        img.alt = '';
+        img.decoding = 'async';
+        img.draggable = false;
+        layer.append(img);
+      }
+      const src = SCRAPS[p.name].src;
+      if (img.getAttribute('src') !== src) img.src = src;
+      Object.assign(img.dataset, { i: String(p.index), name: p.name, edge: p.edge, corner: String(p.corner) });
+      img.style.cssText = `left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${p.width.toFixed(1)}px;height:${p.height.toFixed(1)}px;rotate:${p.turn.toFixed(2)}deg;z-index:${p.z};${p.flip ? 'scale:-1 1;' : ''}`;
+    });
+    imgs.slice(path.length).forEach((img) => img.remove());
+    layer.dataset.size = `${width}x${height}`;
+  }
+
+  for (const shell of document.querySelectorAll<HTMLElement>('[data-shell]')) {
+    const layer = shell.querySelector<HTMLElement>('[data-frame]')!;
+    draw(shell, layer);
+    let timer = 0;
+    new ResizeObserver(() => {
+      if (layer.dataset.size === `${shell.clientWidth}x${shell.offsetHeight}`) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => draw(shell, layer), 120);
+    }).observe(shell);
+  }
+</script>
