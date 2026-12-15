@@ -70,8 +70,7 @@ export function band(seed: number, halfSpan: number): FrameScrap[] {
         : row === 1 ? between(r, 0.12, 0.22) - height * 0.3
         : Math.min(0.02, BAND_DEPTH - 0.12 - height - between(r, 0, 0.08));
       rows[row]!.push({ name, src: SCRAPS[name].src, along, across, width, turn: Math.round(between(r, -12, 12)), flip: r() < 0.5 });
-      // The middle row is filler, so it is spaced well apart.
-      along += width * (row === 1 ? between(r, 1.3, 1.5) : between(r, 0.44, 0.54));
+      along += width * between(r, 0.44, 0.54);
     }
   }
   return rows.flat();
@@ -99,8 +98,7 @@ export function strip(seed: number, length: number): FrameScrap[] {
       // Far edge stays within 0.95 units of the page edge; the turn adds at most about 0.15.
       const across = 0.95 - width - (zig ? between(r, 0.12, 0.25) : between(r, 0, 0.08)) - (column === 1 ? 0.1 : 0);
       out.push({ name, src: SCRAPS[name].src, along, across, width, turn: Math.round(between(r, -12, 12)), flip: r() < 0.5 });
-      // The second column only covers the first one's joins, so it is spaced well apart.
-      along += Math.max(0.4, height * (column === 1 ? between(r, 1.35, 1.55) : between(r, 0.55, 0.65)));
+      along += Math.max(0.4, height * between(r, 0.55, 0.65));
       zig = !zig;
     }
   }
