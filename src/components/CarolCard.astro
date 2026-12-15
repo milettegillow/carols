@@ -11,7 +11,7 @@ interface Props {
 
 const { side, carol } = Astro.props;
 const voteable = !carol;
-const cornerPosition = side === 'left' ? '-left-5' : '-right-5';
+const cornerPosition = side === 'left' ? '-left-3 sm:-left-5' : '-right-3 sm:-right-5';
 ---
 
 <article
