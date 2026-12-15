@@ -54,7 +54,7 @@ import CarolCard from './CarolCard.astro';
 </style>
 
 <script>
-  import { cue, initPlayer, stopAll, toggle, type Slot } from '../scripts/player';
+  import { cue, initPlayer, precue, stopAll, toggle, type Slot } from '../scripts/player';
 
   type Carol = {
     id: string;
@@ -70,6 +70,7 @@ import CarolCard from './CarolCard.astro';
   const FLY_MS = 450;
   const FADE_MS = 250;
   const SCORE_WAIT_MS = 1200;
+  const VOTE_RETRY_MS = 1500;
   const STARTING_PASSES = 2;
   const VOTES_PER_PASS = 5;
   const RANKINGS_AFTER_VOTES = 10;
@@ -83,6 +84,8 @@ import CarolCard from './CarolCard.astro';
   const cards = Array.from(cardsEl.querySelectorAll<HTMLElement>('.carol-card'));
 
   let current: PairResponse | null = null;
+  /** The pair to show after the current one, fetched as soon as the current one renders. */
+  let upcoming: { after: string; pair: Promise<PairResponse> } | null = null;
   let busy = true;
 
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -200,6 +203,41 @@ import CarolCard from './CarolCard.astro';
     return res.json();
   }
 
+  /** Warm the browser cache with a pair's scores and cue its recordings in the spare players. */
+  function warm(pair: PairResponse): void {
+    if (pair.closed) return;
+    for (const [slot, carol] of [['left', pair.left], ['right', pair.right]] as const) {
+      const img = new Image();
+      img.src = carol.score;
+      precue(slot, carol.youtubeId, carol.start);
+    }
+  }
+
+  function prefetch(after: PairResponse): void {
+    const key = pairKey(after.left.id, after.right.id);
+    const pair = fetchPair(key).then((next) => {
+      // Only warm it if it is still the one we'll show next.
+      if (upcoming?.pair === pair) warm(next);
+      return next;
+    });
+    pair.catch(() => undefined);
+    upcoming = { after: key, pair };
+  }
+
+  /** The pair that follows `after`: the prefetched one if it's for this pair, else a fresh fetch. */
+  async function nextPair(after: string): Promise<PairResponse> {
+    const ready = upcoming?.after === after ? upcoming.pair : null;
+    upcoming = null;
+    if (ready) {
+      try {
+        return await ready;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    return fetchPair(after);
+  }
+
   async function showPair(pair: PairResponse): Promise<void> {
     current = pair;
     if (pair.closed) {
@@ -207,17 +245,38 @@ import CarolCard from './CarolCard.astro';
       return;
     }
     resetCards();
-    // Give the score images a moment to arrive so the cards fade in complete.
+    // Give the score images a moment to arrive so the cards fade in complete. Prefetched scores are already cached.
     await Promise.race([
       Promise.all([fillCard(cards[0]!, pair.left), fillCard(cards[1]!, pair.right)]),
       wait(SCORE_WAIT_MS),
     ]);
+    prefetch(pair);
     await fadeIn();
   }
 
   /** Restore the current pair after a failed request so the visitor can try again. */
   async function recover(): Promise<void> {
     if (current && !current.closed) await showPair(current);
+  }
+
+  /** Send a vote in the background. A failure is retried once; the page never waits on it. */
+  function sendVote(winner: string, loser: string, retry = true): void {
+    fetch('/api/vote', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ winner, loser }),
+    })
+      .then((res) => {
+        if (res.status === 403) {
+          showClosed();
+          return;
+        }
+        if (!res.ok) throw new Error(`vote ${res.status}`);
+      })
+      .catch((error) => {
+        if (retry) setTimeout(() => sendVote(winner, loser, false), VOTE_RETRY_MS);
+        else console.error(error);
+      });
   }
 
   async function vote(chosen: HTMLElement): Promise<void> {
@@ -228,26 +287,17 @@ import CarolCard from './CarolCard.astro';
     const last = pairKey(winner, loser);
 
     stopAll();
+    sendVote(winner, loser);
+    recordVote();
     chosen.classList.add('is-chosen');
     other.classList.add(other.dataset.side === 'left' ? 'fly-left' : 'fly-right');
+
+    const next = nextPair(last);
+    next.catch(() => undefined);
     await wait(FLY_MS);
-
+    await fadeOut([chosen]);
     try {
-      const res = await fetch('/api/vote', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ winner, loser }),
-      });
-      if (res.status === 403) {
-        showClosed();
-        return;
-      }
-      if (!res.ok) throw new Error(`vote ${res.status}`);
-      recordVote();
-
-      const next = await fetchPair(last);
-      await fadeOut([chosen]);
-      await showPair(next);
+      await showPair(await next);
     } catch (error) {
       console.error(error);
       await recover();
@@ -269,7 +319,7 @@ import CarolCard from './CarolCard.astro';
 
     const last = pairKey(current.left.id, current.right.id);
     try {
-      const [next] = await Promise.all([fetchPair(last), fadeOut(cards)]);
+      const [next] = await Promise.all([nextPair(last), fadeOut(cards)]);
       await showPair(next);
     } catch (error) {
       console.error(error);
