@@ -1,85 +1,47 @@
 ---
-/**
- * The page inside a scrapbook frame. The top and bottom bands sit in the page flow, so the content between them is
- * centred in whatever height is left and can never run under them. From md, side strips run down both edges and
- * the content is padded clear of them. Band sizes are in --b units, strip sizes in --s units.
- */
-import { band, strip, BAND_DEPTH, STRIP_DEPTH, type FrameScrap } from '../lib/frame';
-import { SCRAPS } from '../lib/scraps';
-
-interface Props {
-  /** Long pages need longer side strips. */
-  long?: boolean;
-}
-
-const { long = false } = Astro.props;
-
-const HALF_SPAN = 6.8;
-const top = band(11, HALF_SPAN);
-const bottom = band(29, HALF_SPAN);
-const left = strip(5, long ? 48 : 26);
-const right = strip(17, long ? 48 : 26);
-
-/** Bands hold enough scraps for a 1920px screen; hide the ones beyond the edges of narrower screens. */
-function reach(s: FrameScrap): string {
-  const gap = s.along > 0 ? s.along : Math.max(0, -(s.along + s.width));
-  if (gap < 2.1) return '';
-  if (gap < 3) return 'hidden md:block';
-  if (gap < 4) return 'hidden lg:block';
-  if (gap < 4.4) return 'hidden xl:block';
-  if (gap < 5.2) return 'hidden 2xl:block';
-  return 'hidden min-[1700px]:block';
-}
-
-const look = (s: FrameScrap) => `rotate: ${s.turn}deg;${s.flip ? ' scale: -1 1;' : ''}`;
-const bandStyle = (s: FrameScrap, edge: 'top' | 'bottom') =>
-  `left: calc(50% + ${s.along.toFixed(3)} * var(--b)); ${edge}: calc(${s.across.toFixed(3)} * var(--b)); width: calc(${s.width.toFixed(3)} * var(--b)); ${look(s)}`;
-const stripStyle = (s: FrameScrap, edge: 'left' | 'right') =>
-  `top: calc(${s.along.toFixed(3)} * var(--s)); ${edge}: calc(${s.across.toFixed(3)} * var(--s)); width: calc(${s.width.toFixed(3)} * var(--s)); ${look(s)}`;
-
-const img = (name: keyof typeof SCRAPS) => SCRAPS[name];
+import Scrap from './Scrap.astro';
 ---
 
-<div
-  class="relative flex min-h-dvh flex-col overflow-hidden [--b:90px] [--s:58px] md:[--b:100px] lg:[--b:109px] lg:[--s:80px] xl:[--b:120px] xl:[--s:94px] 2xl:[--s:106px]"
->
-  <!-- Side strips, from md. They run the full height, under the bands at the corners. -->
-  <div class="pointer-events-none absolute inset-y-0 left-0 hidden md:block" style={`width: calc(${STRIP_DEPTH} * var(--s))`} aria-hidden="true" data-frame>
-    {left.map((s) => <img class="scrap absolute h-auto max-w-none select-none" src={s.src} alt="" loading="lazy" decoding="async" style={stripStyle(s, 'left')} />)}
-  </div>
-  <div class="pointer-events-none absolute inset-y-0 right-0 hidden md:block" style={`width: calc(${STRIP_DEPTH} * var(--s))`} aria-hidden="true" data-frame>
-    {right.map((s) => <img class="scrap absolute h-auto max-w-none select-none" src={s.src} alt="" loading="lazy" decoding="async" style={stripStyle({ ...s, flip: !s.flip }, 'right')} />)}
-  </div>
-
-  <!-- Featured scraps at the corners on wider screens, inside the strips' reach. -->
-  <div class="pointer-events-none absolute inset-0 z-[1] hidden md:block" aria-hidden="true" data-corner>
-    <img class="scrap absolute h-auto max-w-none" src={img('angels').src} alt="" style="left: calc(-0.2 * var(--s)); top: calc(0.75 * var(--b)); width: calc(1.25 * var(--s)); rotate: -8deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('cherub-bells').src} alt="" style="right: calc(-0.25 * var(--s)); top: calc(0.72 * var(--b)); width: calc(1.3 * var(--s)); rotate: 9deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('robin').src} alt="" style="left: calc(-0.12 * var(--s)); bottom: calc(0.58 * var(--b)); width: calc(1.3 * var(--s)); rotate: -7deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('father-christmas').src} alt="" style="right: calc(-0.05 * var(--s)); bottom: calc(0.55 * var(--b)); width: calc(1.2 * var(--s)); rotate: 6deg" />
-  </div>
-
-  <div class="pointer-events-none relative z-[2] shrink-0" style={`height: calc(${BAND_DEPTH} * var(--b))`} aria-hidden="true" data-frame>
-    {top.map((s) => <img class:list={['scrap absolute h-auto max-w-none select-none', reach(s)]} src={s.src} alt="" decoding="async" style={bandStyle(s, 'top')} />)}
-    <!-- Corners: the densest piles. -->
-    <img class="scrap absolute h-auto max-w-none" src={img('holly-basket').src} alt="" style="left: calc(-0.28 * var(--b)); top: calc(-0.12 * var(--b)); width: calc(1.12 * var(--b)); rotate: -7deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('holly-spray').src} alt="" style="left: calc(-0.35 * var(--b)); top: calc(-0.2 * var(--b)); width: calc(0.95 * var(--b)); rotate: 10deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('bell-holly').src} alt="" style="right: calc(-0.3 * var(--b)); top: calc(-0.08 * var(--b)); width: calc(1.12 * var(--b)); rotate: 8deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('holly-spray').src} alt="" style="right: calc(-0.32 * var(--b)); top: calc(-0.22 * var(--b)); width: calc(0.92 * var(--b)); rotate: -9deg; scale: -1 1" />
+<div class="relative min-h-screen overflow-hidden">
+  <!--
+    Scrapbook decorations. The top band stays inside main's top padding and the bottom clusters inside its bottom
+    padding, so they never reach the content. Anything taller sits in the side margins, which only exist from lg.
+  -->
+  <div class="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true">
+    <!-- Corner piles reach further down from lg, where they sit beside the content column rather than above it. -->
+    <Scrap name="holly-basket" turn={6} class="absolute top-[50px] left-[-22px] hidden w-[200px] lg:block xl:w-[220px]" />
+    <Scrap name="holly-spray" turn={-8} class="absolute top-[-14px] left-[-18px] w-[124px] md:top-[-22px] md:left-[-26px] md:w-[200px] lg:left-[-34px] lg:w-[230px]" />
+    <Scrap name="holly-basket" turn={6} class="absolute top-[-2px] left-[62px] w-[112px] md:top-[-6px] md:left-[118px] md:w-[176px] lg:hidden" />
+    <Scrap name="bell-holly" turn={-5} flip class="absolute top-[-4px] left-[150px] hidden w-[170px] lg:block xl:left-[170px]" />
+    <Scrap name="holly-sledge" turn={-4} class="absolute top-[4px] left-[28%] hidden w-[165px] lg:block" />
+    <Scrap name="cherub-bells" turn={-3} class="absolute top-[-8px] left-1/2 w-[132px] -translate-x-1/2 md:top-[-14px] md:w-[210px] lg:w-[230px]" />
+    <Scrap name="holly-spray" turn={5} flip class="absolute top-[-16px] right-[56px] w-[110px] md:top-[-24px] md:right-[150px] md:w-[180px] lg:right-[27%]" />
+    <Scrap name="holly-basket" turn={-5} flip class="absolute top-[-6px] right-[160px] hidden w-[170px] lg:block xl:right-[180px]" />
+    <Scrap name="bell-holly" turn={8} class="absolute top-[36px] right-[-10px] hidden w-[200px] lg:block xl:w-[215px]" />
+    <Scrap name="holly-spray" turn={9} flip class="absolute top-[-24px] right-[-34px] hidden w-[230px] lg:block" />
+    <Scrap name="bell-holly" turn={8} class="absolute top-[-4px] right-[-16px] w-[124px] md:top-[-6px] md:right-[-22px] md:w-[196px] lg:hidden" />
   </div>
 
-  <div class="relative z-10 flex flex-1 flex-col px-5 md:px-[calc(var(--s)*1.18+14px)]">
-    <slot name="overlay" />
-    <main class="mx-auto flex w-full max-w-[640px] flex-1 flex-col items-center justify-center py-6 md:py-10">
-      <slot />
-    </main>
+  <div class="pointer-events-none absolute top-0 bottom-0 left-0 hidden w-[200px] lg:block" aria-hidden="true">
+    <Scrap name="angels" turn={-6} class="absolute top-[30%] left-[22px] w-[150px] xl:left-[48px] xl:w-[170px]" />
+    <Scrap name="holly-sledge" turn={5} class="absolute top-[58%] left-[18px] w-[150px] xl:left-[56px]" />
+  </div>
+  <div class="pointer-events-none absolute top-0 right-0 bottom-0 hidden w-[200px] lg:block" aria-hidden="true">
+    <Scrap name="holly-basket" turn={7} flip class="absolute top-[40%] right-[20px] w-[150px] xl:right-[52px] xl:w-[165px]" />
   </div>
 
-  <div class="pointer-events-none relative z-[2] shrink-0" style={`height: calc(${BAND_DEPTH} * var(--b))`} aria-hidden="true" data-frame>
-    {bottom.map((s) => <img class:list={['scrap absolute h-auto max-w-none select-none', reach(s)]} src={s.src} alt="" decoding="async" style={bandStyle(s, 'bottom')} />)}
-    <img class="scrap absolute h-auto max-w-none" src={img('roses').src} alt="" style="left: calc(-0.3 * var(--b)); bottom: calc(-0.1 * var(--b)); width: calc(1.1 * var(--b)); rotate: 9deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('robin').src} alt="" style="left: calc(-0.02 * var(--b)); bottom: calc(-0.02 * var(--b)); width: calc(0.66 * var(--b)); rotate: -6deg" />
-    <img class="scrap absolute h-auto max-w-none" src={img('bell-holly').src} alt="" style="right: calc(0.25 * var(--b)); bottom: calc(-0.12 * var(--b)); width: calc(1 * var(--b)); rotate: -10deg; scale: -1 1" />
-    <img class="scrap absolute h-auto max-w-none" src={img('father-christmas').src} alt="" style="right: calc(0.02 * var(--b)); bottom: calc(0 * var(--b)); width: calc(0.6 * var(--b)); rotate: 5deg" />
+  <div class="pointer-events-none absolute bottom-0 left-0" aria-hidden="true">
+    <Scrap name="roses" turn={7} class="absolute bottom-[-10px] left-[50px] w-[124px] md:left-[66px] md:w-[150px] lg:bottom-[-12px] lg:left-[96px] lg:w-[190px]" />
+    <Scrap name="robin" turn={-6} class="absolute bottom-[6px] left-[2px] w-[80px] md:left-[8px] md:w-[96px] lg:bottom-[18px] lg:left-[22px] lg:w-[140px] xl:left-[44px] xl:w-[160px]" />
   </div>
+  <div class="pointer-events-none absolute right-0 bottom-0" aria-hidden="true">
+    <Scrap name="bell-holly" turn={-8} class="absolute right-[60px] bottom-[-6px] w-[120px] md:right-[74px] md:w-[150px] lg:right-[122px] lg:bottom-[-8px] lg:w-[200px]" />
+    <Scrap name="father-christmas" turn={5} class="absolute right-[10px] bottom-[6px] w-[78px] md:w-[86px] lg:right-[28px] lg:bottom-[16px] lg:w-[130px] xl:right-[48px] xl:w-[150px]" />
+  </div>
+
+  <slot name="overlay" />
+
+  <main class="relative mx-auto flex max-w-[640px] flex-col items-center px-4 pt-28 pb-32 md:pt-36">
+    <slot />
+  </main>
 </div>
