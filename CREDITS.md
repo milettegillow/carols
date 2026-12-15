@@ -51,5 +51,6 @@ Each image is the first system of the score, cropped, converted to greyscale and
 | Gaudete | *Piae Cantiones* (1582); cropped from one of these two scans of the same page: https://commons.wikimedia.org/wiki/File:Gaudete.jpg and https://commons.wikimedia.org/wiki/File:Gaudete,_Christus_est_natus_-_Tempus_adest_gratiae_(Piae_Cantiones_1582).jpg | Public domain |
 | In Dulci Jubilo | In dulci jubilo score: https://commons.wikimedia.org/wiki/File:In_dulci_jubilo.jpg | Public domain |
 | Jesus Christ the Apple Tree | Jeremiah Ingalls, "The Appletree", *The Christian Harmony* (1805), p. 81: https://commons.wikimedia.org/wiki/File:The_Christian_harmony_-_or,_songster's_companion_(IA_christianharmony00inga).pdf | Public domain |
+| In the Bleak Midwinter (Darke) | Modern engraving with a Spanish adaptation by José C. Solórzano, marked "Et in Arcadia Ego"; supplied as a downloaded image, original source not recorded | Not confirmed: the 1911 setting is public domain in the US, but this engraving and translation may not be |
 
-No score image yet: In the Bleak Midwinter (Darke), Sussex Carol, Gabriel's Message.
+No score image yet: Sussex Carol, Gabriel's Message.
