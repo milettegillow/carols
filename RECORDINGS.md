@@ -30,3 +30,4 @@
 28. [In Dulci Jubilo - The Sixteen](https://www.youtube.com/watch?v=lFKSc3V4UAs)
 29. [Jesus Christ the Apple Tree - The Sixteen](https://www.youtube.com/watch?v=78rwIocsHGI)
 30. [Gabriel's Message - The Sixteen](https://www.youtube.com/watch?v=gT7--nNvZjQ)
+31. [Bethlehem Down - The Sixteen](https://www.youtube.com/watch?v=yhkNf7m0a0g)

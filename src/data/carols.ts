@@ -49,4 +49,5 @@ export const carols: Carol[] = [
   carol({ id: 'in-dulci-jubilo', title: 'In Dulci Jubilo', choir: 'The Sixteen', youtubeId: 'lFKSc3V4UAs' }),
   carol({ id: 'jesus-christ-the-apple-tree', title: 'Jesus Christ the Apple Tree', choir: 'The Sixteen', youtubeId: '78rwIocsHGI' }),
   carol({ id: 'gabriels-message', title: "Gabriel's Message", choir: 'The Sixteen', youtubeId: 'gT7--nNvZjQ' }),
+  carol({ id: 'bethlehem-down', title: 'Bethlehem Down', choir: 'The Sixteen', youtubeId: 'yhkNf7m0a0g' }),
 ];
