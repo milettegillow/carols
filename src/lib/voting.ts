@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import type { APIContext } from 'astro';
 import { carols, type Carol } from '../data/carols';
 
-export const CLOSES_AT = new Date('2026-12-20T00:00:00-08:00');
+/** Voting closes and the winner is revealed at the start of Christmas Eve, Pacific time. */
+export const CLOSES_AT = new Date('2026-12-24T00:00:00-08:00');
 
 export function isClosed(now: Date = new Date()): boolean {
   return now.getTime() >= CLOSES_AT.getTime();

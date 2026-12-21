@@ -3,8 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import PageShell from '../components/PageShell.astro';
 import WinnerView from '../components/WinnerView.astro';
 import { getRankings } from '../lib/rankings';
+import { isClosed } from '../lib/voting';
 
 export const prerender = false;
+
+// Hidden until the reveal; ?preview=1 shows it early.
+if (!isClosed() && Astro.url.searchParams.get('preview') !== '1') return Astro.redirect('/');
 
 const rankings = await getRankings();
 ---
