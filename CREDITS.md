@@ -60,5 +60,4 @@ Each image is the first system of the score, cropped, converted to greyscale and
 | In the Bleak Midwinter (Darke) | Modern engraving with a Spanish adaptation by José C. Solórzano, marked "Et in Arcadia Ego"; supplied as a downloaded image, original source not recorded | Not confirmed: the 1911 setting is public domain in the US, but this engraving and translation may not be |
 | Sussex Carol | "On Christmas night all Christians sing", second version, tune noted by R. Vaughan Williams from Mrs Verrall, Monks Gate, 1904; *Journal of the Folk-Song Society*, vol. 2 (1905–06), p. 127: https://archive.org/details/journaloffolkson02folk | Public domain (published 1906) |
 | Gabriel's Message | "The angel Gabriel from heaven came", Basque carol arranged by Edgar Pettman (1922), words by S. Baring-Gould: https://commons.wikimedia.org/wiki/File:The_angel_gabriel.gif | Public domain (arrangement published 1922) |
-
-No score image yet: Bethlehem Down. The 1927 *Daily Telegraph* printing is on IMSLP: https://imslp.org/wiki/Bethlehem_Down_(Warlock,_Peter)
+| Bethlehem Down | Peter Warlock's manuscript, signed "Eynsford, November 1927", as printed in *The Daily Telegraph*, 24 December 1927; from IMSLP: https://imslp.org/wiki/Bethlehem_Down_(Warlock,_Peter) | Public domain |
